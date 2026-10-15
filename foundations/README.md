@@ -9,4 +9,5 @@
 
 - 値の原本は [`../tokens/tokens.json`](../tokens/tokens.json)。ここは「なぜその値か」「どう使うか」を書く場所。
 - 値は Figma(for GYYM_shadcn/ui kit)から2026-10-06に読み取った。Figma を更新したら tokens.json → この文書の順に反映する。
-- 未作成: アイコン、モーション、アクセシビリティの方針。
+- 未作成: アイコン、モーション、アクセシビリティ、文言(ライティング)の方針。
+  アクセシビリティと文言は `gyym-mockup/design-system/rules.md` の F 章・E 章から移す予定。

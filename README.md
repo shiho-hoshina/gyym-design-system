@@ -6,6 +6,14 @@ GYYM専用のデザインシステム(Web版・ネイティブアプリ共通)�
 
 - Figma: [for GYYM_shadcn/ui kit for Figma - Vega - May 2026](https://www.figma.com/design/6FYnmFDnypXZKUhiATwNB3/for-GYYM_shadcn-ui-kit-for-Figma---Vega---May-2026?node-id=580-9181&t=ifstzoOdQxMcSbKJ-1)
 - 値の正は Figma。このフォルダのファイルは Figma の内容をルール・実装向けに文章化/データ化したもの。
+- 値の流れ: **Figma → `tokens/tokens.json` → 各実装**(gyym-mockup の tokens.json / style.css、Web、Flutter)。
+  実装側で先に値を変えない。
+
+## このリポジトリに置くもの・置かないもの
+
+- **置く**: 「何を・なぜ」。Web / iOS / Android のどれで作り直しても通用するルール(見た目、体験、文言、アクセシビリティ、判断の理由)。
+- **置かない**: 「このコードでどう書くか」。クラス名・ファイル名・CSS・JS・CI・デプロイ手順は各実装のリポジトリ(例: `gyym-mockup/docs/`)に置き、ここへリンクする。
+- 迷ったら「モックアップの HTML を捨てて Flutter や Next.js で作り直しても、このルールは必要か?」で判断する。
 
 ## フォルダ構成
 
@@ -17,11 +25,13 @@ GYYM専用のデザインシステム(Web版・ネイティブアプリ共通)�
 | `patterns/` | 画面・フローの設計パターン(フォーム、一覧、ナビゲーション等) |
 | `platform/web/` | Web版固有のルール(レスポンシブ、shadcn実装方針) |
 | `platform/native-app/` | ネイティブアプリ(Flutter)固有のルール。`ios/`(HIG準拠)と `android/`(Material準拠)でUXを分ける |
+| `figma/` | Figma ファイルの場所、ライブラリの構成、運用ルール |
 | `decisions/` | デザイン判断の記録(日付・理由・決定者) |
 
 ## 運用メモ
 
 - 判断を変えたときは `decisions/` に日付と理由を残す。
-- 旧デザインシステム(MUI時代)は `../gyym-mockup/design-system/` に残っている。移行が終わるまで参照のみ。
+- 移行中: `../gyym-mockup/design-system/` のデザインに関わる内容を順次このリポジトリへ移している
+  (計画: `decisions/2026-10-15-docs-reorganization.md`)。移行が終わるまで向こうは参照のみ。
 - 方針: UIは極力揃える。UXは iOS / Android それぞれの固有挙動を尊重する。
 - iOS HIG 指針は `platform/native-app/ios/` にある。
