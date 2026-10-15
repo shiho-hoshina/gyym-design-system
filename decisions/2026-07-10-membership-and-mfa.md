@@ -1,7 +1,7 @@
 # 会員の要件と多要素認証(2026-07-10)
 
 - 決定者: 記載なし(予約要件の監査を受けた変更)
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` 830〜904 行目、1224〜1302 行目
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` 830〜904 行目、1224〜1302 行目
 - 影響: [patterns/auth.md](../patterns/auth.md)、[patterns/reservation.md](../patterns/reservation.md)
 
 ## 決めたこと

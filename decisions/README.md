@@ -22,5 +22,5 @@
 | 2026-07-03 | [ホームは C1 / C2、D1 は検索結果一覧](2026-07-03-home-is-c1-c2.md) |
 | 2026-06-29 | [iOS ネイティブ感の方針](2026-06-29-ios-native-feel.md) |
 
-2026-06〜10 の判断は、モックアップの変更履歴(`gyym-mockup/docs/ios-review-updates.md`)から 2026-10-15 に抜き出したもの。
+2026-06〜10 の判断は、モックアップの変更履歴(`gyym-mockup/docs/CHANGELOG.md`)から 2026-10-15 に抜き出したもの。
 細かい判断は各 patterns / components の文書に直接書いている。

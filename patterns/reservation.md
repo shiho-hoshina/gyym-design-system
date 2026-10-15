@@ -1,6 +1,6 @@
 # 予約
 
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` の 2026-07-03・07-06・07-08・07-10 の項
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` の 2026-07-03・07-06・07-08・07-10 の項
 - レビューの導線は [card-actions.md](card-actions.md)、確認のアラートは [feedback.md](feedback.md)。
 
 ## 1. 予約は会員のみ

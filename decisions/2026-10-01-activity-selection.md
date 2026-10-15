@@ -1,7 +1,7 @@
 # アクティビティ選択の新 UI(D4'')(2026-10-01)
 
 - 決定者: 記載なし
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` 1338〜1408 行目。モックアップの rules.md G3・B9
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` 1338〜1408 行目。モックアップの rules.md G3・B9
 - 影響: [patterns/search-filter.md](../patterns/search-filter.md)、[components/selection.md](../components/selection.md)、[components/card-and-list.md](../components/card-and-list.md)
 
 ## 決めたこと

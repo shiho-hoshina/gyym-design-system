@@ -31,7 +31,8 @@ GYYM専用のデザインシステム(Web版・ネイティブアプリ共通)�
 ## 運用メモ
 
 - 判断を変えたときは `decisions/` に日付と理由を残す。
-- 移行中: `../gyym-mockup/design-system/` のデザインに関わる内容を順次このリポジトリへ移している
-  (計画: `decisions/2026-10-15-docs-reorganization.md`)。移行が終わるまで向こうは参照のみ。
+- 2026-10-15: `gyym-mockup/design-system/` のデザインに関わる内容をこのリポジトリへ移し、mockup 側からは削除した
+  (計画: `decisions/2026-10-15-docs-reorganization.md`)。各文書の「移行元」に書いた mockup 側のファイルは、
+  mockup リポジトリの git 履歴で参照できる。mockup の実装ルールは `gyym-mockup/docs/implementation-rules.md`。
 - 方針: UIは極力揃える。UXは iOS / Android それぞれの固有挙動を尊重する。
 - iOS HIG 指針は `platform/native-app/ios/` にある。

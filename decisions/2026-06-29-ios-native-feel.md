@@ -1,7 +1,7 @@
 # iOS ネイティブ感の方針(2026-06-29)
 
 - 決定者: 記載なし(モックアップの改修として実施)
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` 82〜120 行目
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` 82〜120 行目
 - 影響: [platform/native-app/ios/native-feel-checklist.md](../platform/native-app/ios/native-feel-checklist.md)、[patterns/feedback.md](../patterns/feedback.md)
 
 ## 決めたこと

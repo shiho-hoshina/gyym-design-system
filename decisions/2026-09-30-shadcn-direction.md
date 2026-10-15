@@ -1,7 +1,7 @@
 # 部品の見た目は shadcn に寄せる(2026-09-30)
 
 - 決定者: 記載なし
-- 移行元: モックアップの rules.md G1・G2・G4、ios-review-updates.md 1410〜1420 行目
+- 移行元: モックアップの rules.md G1・G2・G4、CHANGELOG.md 1410〜1420 行目
 - 影響: [figma/library.md](../figma/library.md)、[foundations/typography.md](../foundations/typography.md)、[foundations/shape-and-elevation.md](../foundations/shape-and-elevation.md)
 
 ## 決めたこと

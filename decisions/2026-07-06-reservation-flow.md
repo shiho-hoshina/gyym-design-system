@@ -1,7 +1,7 @@
 # 予約の流れの整理(2026-07-06)
 
 - 決定者: 記載なし
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` 462〜535 行目
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` 462〜535 行目
 - 影響: [patterns/reservation.md](../patterns/reservation.md)、[patterns/feedback.md](../patterns/feedback.md)
 
 ## 決めたこと

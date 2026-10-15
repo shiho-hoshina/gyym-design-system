@@ -1,7 +1,7 @@
 # ホーム(探すタブのトップ)
 
 - ホームの定義と C1 / C2 を揃えるルールは [navigation.md](navigation.md)。
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` の 2026-06-30・07-03・07-09・07-10 の項
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` の 2026-06-30・07-03・07-09・07-10 の項
 
 ## 1. セクション構成
 

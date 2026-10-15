@@ -1,6 +1,6 @@
 # 検索・フィルタ・検索結果
 
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` の 2026-06-30・07-02・07-03・10-01 の項(D1・D4・D4'')
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` の 2026-06-30・07-02・07-03・10-01 の項(D1・D4・D4'')
 - 部品: [`../components/selection.md`](../components/selection.md)(3 状態チェック)、[`../components/badge-and-chip.md`](../components/badge-and-chip.md)
 
 ## 1. 検索の入口

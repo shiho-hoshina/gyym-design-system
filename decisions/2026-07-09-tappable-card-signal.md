@@ -1,7 +1,7 @@
 # 角丸 + 枠線は「触れる」サイン(2026-07-09)
 
 - 決定者: 記載なし(ユーザー指示による訂正あり)
-- 移行元: `gyym-mockup/docs/ios-review-updates.md` 742〜826 行目。モックアップの rules.md B8
+- 移行元: `gyym-mockup/docs/CHANGELOG.md` 742〜826 行目。モックアップの rules.md B8
 - 影響: [components/card-and-list.md](../components/card-and-list.md)
 
 ## 決めたこと
