@@ -10,6 +10,7 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-10-15 | [primary の上の文字色と角丸の段階を Figma の値に揃える](2026-10-15-primary-foreground-and-radius.md) |
 | 2026-10-15 | [ドキュメント整理: デザインと開発を分ける](2026-10-15-docs-reorganization.md) |
 | 2026-10-06 | [Figma 色変数の整理](2026-10-06-figma-color-cleanup.md)([変更前の値](2026-10-06-figma-color-remap-before.md)) |
 | 2026-10-01 | [アクティビティ選択の新 UI(D4'')](2026-10-01-activity-selection.md) |

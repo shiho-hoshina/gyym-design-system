@@ -35,7 +35,7 @@ APP_Claudeテスト のページ:
 | `3. Mode` | `base/*`(Light / Dark)。部品はここを使う |
 
 用途ごとの割り当ては [`../foundations/color.md`](../foundations/color.md) の「2. 用途」。
-primary-foreground の値は文書間で食い違いがあり、確認待ち(color.md の未決事項)。
+primary-foreground は白(`grey/0`)で確定(2026-10-15)。`brand/primary-dark` の変数説明に残る「primary-foreground / on-primary」は古い記述。
 
 ## 4. フォント
 
