@@ -35,7 +35,7 @@
 | フェーズ | 内容 | 状態 |
 |---|---|---|
 | 1. 土台を作る | このリポジトリの Git 化、骨組み、この記録 | 済(GitHub への作成は未) |
-| 2. デザインを移す | rules / patterns / components / figma-library / iOS 指針を振り分けて移す。判断の理由を `decisions/` に抜き出す | 未 |
+| 2. デザインを移す | rules / patterns / components / figma-library / iOS 指針を振り分けて移す。判断の理由を `decisions/` に抜き出す | 済(2026-10-15) |
 | 3. モック側をスリムにする | 開発用文書に分け直し、CLAUDE.md・Issue テンプレート・CI・scripts のパスを同じ変更で直す。designer_task.md を削除 | 未 |
 | 4. トークンを一本化する | Figma → tokens.json → mockup の tokens.json / style.css の流れを作る。書き出し方法を決める | 未 |
 | 5. 空白を埋める | Web、Android、部品の仕様、ダークモード、日本語タイポグラフィ | 継続 |

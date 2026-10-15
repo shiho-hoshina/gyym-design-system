@@ -12,6 +12,7 @@
 | iOS | Hiragino Sans | SF Pro |
 | Android | Noto Sans JP | Roboto |
 
+- ブランドの欧文(GYYM のワードマークなど)は **Lexend Deca**(移行元: `gyym-mockup/design-system/rules.md` の G4。2026-09-30 頃の決定)。
 - Figma の `font/font-sans`(コレクション `2. Theme`)は **Noto Sans JP** に設定済み(Web 基準)。iOS/Android のフォントは Figma 上では指定せず、実装側で指定する。
 - 見出し(heading-*)のウェイトは **Bold(700)**。Noto Sans JP には 600 がない(Thin / Light / DemiLight / Regular / Medium / Bold / Black)ため、Figma の `4. Custom` の見出しウェイトを `font-weight/bold` に付け替えた(`font-weight/semibold` の値 600 は変えていない)。
 - Figma のテキストスタイル(309個)はフォントファミリーを `font/font-sans` に、ウェイトを `font-weight/*` に結び付けているため、変数の変更で**すべて Noto Sans JP に切り替わった**。

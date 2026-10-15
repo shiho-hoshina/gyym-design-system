@@ -75,12 +75,21 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 2. success/warning/info を文字に使うときは `success-text` / `warning-text` / `info-text`(700)を使う。500 は塗り・アイコン用。
 3. primary(`#00CCA3`)の上の文字・アイコンは白(`primary-foreground`)。コントラスト 2.07 は基準未達だが、暫定でこの仕様にしている。`brand/primary-dark` はヘッダー・リンク用。
 4. 意味を色だけで伝えない(エラーはアイコン・文言も併用)。
+5. 削除・キャンセルなど取り消せない操作(destructive)は **error 系だけ**で表す。独自の赤を作らない。
+6. 補足の文字は muted-foreground に揃える。灰色の文字を場面ごとに作らない。
+7. ステータスバー・アプリ上部のブランドバーの色は `brand/primary-dark`(`#022B2B`)。
+
+(5〜7 の移行元: `gyym-mockup/design-system/rules.md` の A3・A4・A5)
 
 ## 5. 未決事項
 
 - [ ] Dark の色: GYYM 用の Dark パレットは未定義。現状は grey を一段暗い側にずらして割り当てている(background=grey/900、card=grey/800 など)。見た目の確認が必要。
 - [ ] コンポーネントごとの色の使い方(Button、Badge、Alert の各バリアント)
 - [ ] primary 上の白文字(2.07)の再検討。基準を満たすには `brand/primary-dark` に戻すか、primary を濃くする
+  - **文書間の食い違いあり(2026-10-15 の移行で発見)**: このファイルは primary-foreground = 白としているが、
+    `gyym-mockup/design-system/figma-library.md` は Figma の `2. Theme` で primary-foreground = `brand/primary-dark`(`#022B2B`)と記録し、
+    モックアップの rules.md A7 も「primary の上は `#022B2B` を維持(Primary/800 では 3.85 で不足)」としている。
+    Figma の現在の値を確認して、どちらかに揃える。
 - [ ] destructive-foreground(error/50 on error/500 が 3.67)の扱い。方針未決のまま現状維持
 - [ ] Figma 変数名の大文字小文字の統一、`0. GYYM` の変数説明に残る旧名「MUI for Figma」の修正
 - [ ] ネイティブアプリ(Flutter)側の色との対応(現行アプリの AppColors とは値が異なる)
