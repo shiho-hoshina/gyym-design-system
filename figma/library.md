@@ -62,6 +62,8 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 ## 6. 部品を作る・使うときの注意
 
 - **写真を差し替える部品**: 写真は「部品の中の別部品」ではなく、普通のフレームの塗りに入れる。Figma は variant を切り替えると、ネストしたインスタンスの塗りの上書きを引き継がないため(ActivityThumb で発生)。
+- **写真の上に置くバッジの角丸**: カードの写真の上に置くバッジ(FacilityCard の距離バッジ)だけ、左上の角丸を 14px にする。ほかの場所のバッジはキットの角丸のまま。写真の上に置くときだけのイレギュラー(2026-10-30)。
+- **バリアントを複製したら、プロパティの結び付けを確認する**: Plugin API でバリアントを複製すると、文字・表示切り替え・スロットのプロパティとの結び付けが外れることがある(2026-10-30、GYYM/SearchInput の Outline / Empty で発生)。
 - **variant 間で層の構成を揃える**: 表示 / 非表示の差だけにし、層の名前と順番を全 variant で同じにする。
 - **透明度は変数の値に持たせる**: 塗りに変数を割り当てると塗りの不透明度が失われることがある。半透明が必要な色は `overlay/badge-dark` のように変数の値自体にアルファを持たせる。
 - **shadcn Item を行に使うとき**: 背景が空だとライブラリ内で黒く描画されたため、`base/card` を明示する。
@@ -73,3 +75,68 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 - ライブラリの変更は**まとめてから**公開する。部品を 1 つ直すたびに公開しない。
 - **何度も直しながら検討する画面**はライブラリのファイル内の専用ページで作り、固まったら公開して APP_Claudeテスト に置く。部品の差し替え程度の軽い作業は APP_Claudeテスト で行う。
 - Figma を直接編集した場合、毎回の報告は不要(作業前に最新を読み直す)。ただし作業中の箇所・部品の削除や作り直し・リポジトリへの反映が必要な変更は伝える。
+
+## 8. Luma 版ライブラリ(2026-10-16〜・アプリの画面用の現行)
+
+1〜7 は Vega 版の内容。アプリの画面(APP_Claudeテスト の `GYYM_TOP_App_Luma_*`、検索一覧の「Luma版」)は Luma 版で作る。
+色と部品の変更の経緯は [2026-10-18 の判断](../decisions/2026-10-18-luma-color-and-component-updates.md)。
+
+### ファイル
+
+| ファイル | 役割 | URL |
+|---|---|---|
+| for GYYM_shadcn/ui kit for Figma - Luma - May 2026 | ライブラリ(現行)。GYYM 部品は「GYYM」ページ | https://www.figma.com/design/ZTiuVUbqN6gMReSmKhSPjw |
+| APP_Claudeテスト | 画面を描くファイル | https://www.figma.com/design/4FMajNT5c3GvM7H8muWDGE |
+
+### GYYM 部品(Luma の「GYYM」ページ)
+
+| 部品 | 中身 |
+|---|---|
+| `GYYM/StatusBar`(Background=Default / Brand) | ステータスバーのイメージ(44px)。画面のライト／ダークに自動で追従 |
+| `GYYM/Header`(State=LoggedOut / LoggedIn × Scroll=Top / Scrolled) | ロゴ + 右側のアイコンボタン、ログイン後は保有ポイント(コインのアイコン + Points プロパティ) |
+| `GYYM/Logo`(Color=Default / OnBrand) | ワードマーク。ダークでは #00F8C6 |
+| `GYYM/FacilityCard` | 写真 16:9 + 施設名(1 行)/ アクティビティ / 駅 / ポイント。幅 256px。表示切り替え: `Show Activity`、`Show Last Visit`(よく行く施設の「前回：…」)、`Show Distance`(近くの施設で、指定エリアからの距離)、`Show Action`(「同じ内容で予約」など)。2026-10-29 に追加。2026-10-30: 距離は写真の左上のバッジに変更(Badge Default・枠線なし、背景 `overlay/badge-dark` = grey/900 74%、文字とアイコンは白 `grey/0`、左にエリアのアイコン `location-01`。文字は距離だけ(例: 350m)で、`DistanceBadge` の Badge Text で変える。左上の角丸だけ 14px)。写真の右上にお気に入りボタン(`Show Favorite`、全カードで表示)。2026-10-30 から中身は `GYYM/FavoriteButton`(インスタンスの `FavoriteButton` で Off / On を切り替える) |
+| `GYYM/TabItem`・`GYYM/TabBar` | ボトムタブ。ラベルは `text-2xs/leading-none/*` |
+| `GYYM/SearchInput`(Variant=Default / Outline × State=Empty / Empty Focus / Default / Focus / Typing / Typing Scrolled / Filled) | キーワード入力欄。高さ 44px。**プレースホルダー(「エリア、アクティビティ、キーワード」)はチップが 0 件のときだけ表示**(State=Empty / Empty Focus)。チップがあるときは出さない。プレースホルダーは `Placeholder` プロパティ、入力した言葉は `Keywords` スロットの中の文字(`Keyword`)。**チップは用意されたマスタデータを選んだときだけ使い、自由入力の言葉は Keyword で表示する。キーワードは語数に制限をかけず、続くときは 12px 空けて並べる**(スロットの中の Keyword を複製して増やす)。**全体は常に左寄せ(チップやキーワードの数で右に寄らない)。はみ出して入力位置が隠れそうなときだけ横スクロールし、先頭側を左の外へ流す**。Figma では収まる間は `Typing`、はみ出したときは `Typing Scrolled`(スクロールした瞬間の絵。内部が右揃えなのは描画の都合で、実装で右寄せにする意味ではない)。条件のチップ(Combobox の Multiple Selection Item、元の高さ 32px のまま)とキーワードを 1 行で横スクロール。**背景は置き場所で使い分ける**: `Variant=Default`(背景 `base/input`、グレー)は検索条件のドロワー(D4、`GYYM/Drawer`)の中だけ。`Variant=Outline`(背景 `base/background`、白 + 枠線 `base/input`)は TOP の検索カードと検索結果一覧。2026-10-30 |
+| `GYYM/Drawer` | 検索条件のドロワー。Header / Content / Footer はスロット |
+| `GYYM/SearchCard` | TOP の検索カード。SearchInput(Outline)+ アクティビティのショートカット(`Show Shortcuts`、押すとその場で検索欄にチップを足す)+ 検索ボタン(「この条件で検索する」)。2026-10-29。2026-10-30 に日付の行(`Show Dates`)を削除 |
+| `GYYM/ActivityShortcut`(State=Default / Selected) | 検索カードのアクティビティ(アイコン + ラベル)。Selected は背景 `base/accent`。2026-10-29 |
+| `GYYM/DateChip`(Type=Weekday / Saturday / Sunday / Pick × State=Default / Selected) | 検索カードの日付の選択肢。土曜は `base/info-text`、日曜は `base/warning-text`。2026-10-29。**2026-10-30 に検索カードから日付の行を削除したため、今はどこにも使っていない**(部品は残している) |
+| `GYYM/FavoriteButton`(Favorited=Off / On) | お気に入りボタン(Button Outline icon-sm)。Off: 線のハート `base/muted-foreground`。On: 塗りのハート `GYYM/Icon/favourite-filled`、`base/primary`。施設カードの写真の右上に入れている。2026-10-30 |
+| `GYYM/Icon/favourite-filled` | 塗りのハートのアイコン(16px)。HugeIcons の `favourite` の線を内側まで塗ったもの。色は `base/primary`。2026-10-30 |
+| `GYYM/SectionHeader` | セクション見出し(text-base bold)。見出しのすぐ右(12px 空ける)に `Show Count`(件数「全 X 件」、text-sm・muted-foreground、押せない)か `Show Inline Link`(見出し横のリンク。例: 近くの施設の「現在地を許可」。`Inline Link` のラベルで文言を変える)。右端は `Show Action`(Link ボタン「もっと見る」「すべて見る」、押すと一覧へ)。件数と右端のボタンは同時に出してよい。2026-10-29 作成、2026-10-30 に件数の位置を見出しの横へ変更し、`Show Inline Link` を追加 |
+| `GYYM/ActivityTile` | 「アクティビティから探す」の写真(1:1、角丸 14)+ ラベル。2026-10-29 |
+| `GYYM/InfoBanner` | お知らせ・キャンペーンの枠(運営が出し分け)のプレースホルダー。2026-10-29 |
+| `GYYM/NestedCheckbox`(Open=No / Yes)・`/Parent`・`/Child` | チェックボックス兼アコーディオン(分類 + 配下)。選べない行は `State=Disabled`、最後の行は `Show Separator` をオフ。shadcn の Collapsible + Checkbox。[2026-10-21 の判断](../decisions/2026-10-21-nested-checkbox-collapsible.md) |
+
+### 部品にするルール(2026-10-29)
+
+- **MUST**: ライブラリの部品で置き換えられない UI は、画面に手作りのフレームで残さず、すべて `GYYM/*` の部品としてライブラリに作って管理する。小さな UI でも例外にしない。
+  - 理由: ルール化して、誰が作っても同じ画面になるようにする(再現性)。
+- 画面の中で見つけたら、部品を作る → 公開 → 画面を部品に置き換える、の順で直す。
+- 見出しのラベル(「フィットネス」「ウェルネス」など)は、新しく作らずキットの `Field / Legend`(Variant=Label)を使う。
+
+### キットの部品に足したもの
+
+- `Checkbox` の `Checked=Indeterminate`(一部選択の −)。2026-10-21。shadcn の `checked="indeterminate"` に当たる。
+
+### 変数
+
+- 名前の付け方とコード用の設定は [2026-10-18 の判断](../decisions/2026-10-18-variable-naming-and-code-syntax.md) に従う。
+  - ライト／ダークで値が変わるものは `custom/<ライト> dark:<ダーク>`。役割の名前は付けず、用途は説明欄に書く。
+  - 色の変数には Web のコード用の設定(`var(--primary)`、`var(--color-primary-500)`、`muted dark:input/50` など)を付ける。
+- 色を変えるときは画面側で上書きせず、ライブラリの変数・部品を直す。
+
+### 注意
+
+- **部品のバリアントに変数のモード(Light / Dark)を固定しない。** 画面をダークにしても切り替わらなくなる(GYYM/StatusBar で発生)。ライト／ダークを並べて見せたいときは、部品の外のプレビュー用フレームにモードを設定する。
+- **ネストした部品のスロットの中の文字には、テキストのプロパティを結び付けられない。** プロパティで文字を変えたい部品(GYYM/FacilityCard など)は、Card を中に入れず、Card と同じ見た目・変数で単体の部品として作る。
+- **Vega 版と Luma 版には同じ名前の部品がある**(`GYYM/TabBar` など)。差し替えるときは名前ではなく部品のキーで確認する(Luma 版の画面が Vega 版の TabBar を使っていたことがある)。
+- 枠線のある auto layout の部品は、枠線を内側の幅に含めない設定にする(施設名の幅が 2px 足りなかったことがある)。
+
+### 公開と反映
+
+1. ライブラリを直す → デザイナーがライブラリを公開する。
+2. 画面ファイルで**ライブラリの更新を「すべて更新」で取り込む**。部品は API で差し替えられるが、変数の値の変更は取り込みをしないと画面に届かないことがある(ダークの primary を緑にしたときに発生)。
+3. 取り込み後、画面をライト／ダークの両方で確認する。
+4. 部品の中に入れた部品(`GYYM/NestedCheckbox` の中の `Parent` など)は、「すべて更新」のあとも古い版のままのことがある(2026-10-21、`Show Separator` が届かなかった)。新しいプロパティが出ないときは、部品のキーから最新版を読み込んで差し替える。

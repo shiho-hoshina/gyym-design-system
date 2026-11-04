@@ -15,4 +15,5 @@
 
 ## Figma の部品
 
-`GYYM/ActivityGroupRow`(開閉 × 選択状態)、`GYYM/ActivityOptionRow`、`GYYM/ActivityThumb`([`../figma/library.md`](../figma/library.md))
+- Luma 版(現行): `GYYM/NestedCheckbox`・`GYYM/NestedCheckbox/Parent`・`GYYM/NestedCheckbox/Child`。shadcn では Collapsible + Checkbox で組む(Accordion は使わない)。詳細は [2026-10-21 の判断](../decisions/2026-10-21-nested-checkbox-collapsible.md)
+- Vega 版: `GYYM/ActivityGroupRow`(開閉 × 選択状態)、`GYYM/ActivityOptionRow`、`GYYM/ActivityThumb`([`../figma/library.md`](../figma/library.md))

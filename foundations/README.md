@@ -8,7 +8,8 @@
 | [shape-and-elevation.md](shape-and-elevation.md) | 角丸、影 | 初稿(暫定) |
 | [accessibility.md](accessibility.md) | コントラスト、タップ領域、ラベル | 初稿。確定分はモックで運用済み |
 | [writing.md](writing.md) | ラベルの長さ、文字の種類、フィードバックの文 | 初稿 |
+| [icon.md](icon.md) | アイコンの色(基本は muted-foreground、一部の部品だけ primary/400) | 初稿(暫定)。色のみ |
 
 - 値の原本は [`../tokens/tokens.json`](../tokens/tokens.json)。ここは「なぜその値か」「どう使うか」を書く場所。
 - 値は Figma(for GYYM_shadcn/ui kit)から2026-10-06に読み取った。Figma を更新したら tokens.json → この文書の順に反映する。
-- 未作成: アイコン、モーションの方針。
+- 未作成: アイコンの形・サイズ、モーションの方針。

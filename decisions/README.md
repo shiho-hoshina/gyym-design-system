@@ -12,6 +12,12 @@
 |---|---|
 | 2026-11-04 | [コントラストの基準を 2.0:1 にする](2026-11-04-contrast-minimum.md) |
 | 2026-11-04 | [検索条件を 1 つのドロワーにまとめ、UI 部品は Figma に合わせる](2026-11-04-search-drawer.md) |
+| 2026-10-30 | [ログイン前もタブバーを出し、探す以外のタブはアラートで止める](2026-10-30-tabbar-before-login.md) |
+| 2026-10-29 | [ライブラリにない UI はすべて部品にする](2026-10-29-componentize-all-ui.md) |
+| 2026-10-29 | [アイコンの色は muted-foreground を基本にし、一部の部品だけ primary/400](2026-10-29-icon-color.md) |
+| 2026-10-21 | [チェックボックス兼アコーディオンは Collapsible で組む](2026-10-21-nested-checkbox-collapsible.md) |
+| 2026-10-18 | [変数の名前の付け方とコード用の設定](2026-10-18-variable-naming-and-code-syntax.md) |
+| 2026-10-18 | [Luma ライブラリでの色と部品の変更(10/16〜18)](2026-10-18-luma-color-and-component-updates.md) |
 | 2026-10-15 | [primary の上の文字色と角丸の段階を Figma の値に揃える](2026-10-15-primary-foreground-and-radius.md) |
 | 2026-10-15 | [ドキュメント整理: デザインと開発を分ける](2026-10-15-docs-reorganization.md) |
 | 2026-10-06 | [Figma 色変数の整理](2026-10-06-figma-color-cleanup.md)([変更前の値](2026-10-06-figma-color-remap-before.md)) |

@@ -1,7 +1,7 @@
 # カラー(初稿・暫定)
 
 - 原本: [`tokens/tokens.json`](../tokens/tokens.json)(`color` = 値、`semantic` = 用途の割り当て)
-- 正: Figma「for GYYM_shadcn/ui kit」の変数コレクション `0. GYYM`(パレット)と `3. Mode`(用途)
+- 正: Figma「for GYYM_shadcn/ui kit」の変数コレクション `0. GYYM`(パレット)と `3. Mode`(用途)。下の表は Luma 版(2026-10-18 時点)
 - 状態: **暫定**。パレットはほぼ確定。用途の割り当て(semantic)はコンポーネントでの使い方が決まるまで変わる可能性がある。
 
 ## 1. パレット(Primitive)
@@ -15,8 +15,9 @@
 | error | 50–900 | 500 = `#F43F5E` | エラー・破壊的操作 |
 | info | 50–900 | 500 = `#0EA5E9` | 情報 |
 | grey | 0, 50–900 | 0 = `#FFFFFF` … 900 = `#0F1413` | 中立色(緑みのグレー) |
-| brand/primary-dark | - | `#022B2B` | primary 上の文字色、ヘッダー、リンク |
+| brand/primary-dark | - | `#022B2B` | Vega 版でのヘッダー・リンク。Luma 版のヘッダー(primary/400)・リンク(primary/500)には使わない |
 | overlay/badge-dark | - | `#0F1413BD` | 写真の上に載せる濃い半透明バッジ(grey/900 の74%) |
+| brand/logo-on-dark | - | `#00F8C6` | 黒背景のときのロゴ専用(ガイドライン定義色)。ロゴ以外に使わない |
 
 - 数値が大きいほど濃い。50 が最も薄い。
 - 段階の名前は Figma の変数名に合わせ、tokens では小文字(`primary.400`)。
@@ -28,10 +29,10 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 
 | 用途 | Light | Dark |
 |---|---|---|
-| background / foreground | grey/50 / grey/900 | grey/900 / grey/50 |
+| background / foreground | **grey/0(白)** / grey/900 | grey/900 / grey/50 |
 | card | grey/0 | grey/800 |
 | popover | grey/0 | grey/700 |
-| primary / primary-foreground | primary/400 / **grey/0(白)** | grey/200 / grey/800 |
+| primary / primary-foreground | primary/400 / **grey/0(白)** | **primary/400** / grey/800 |
 | secondary / secondary-foreground | secondary/400 / secondary/800 | grey/700 / grey/50 |
 | muted / muted-foreground | grey/100 / grey/500 | grey/700 / grey/400 |
 | accent / accent-foreground | primary/50 / primary/800 | grey/600 / grey/50 |
@@ -40,7 +41,9 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 | ring | primary/400 | grey/500 |
 | chart-1〜5 | primary の 800・600・400・300・200 | primary の 200・300・400・500・600 |
 | success-text / warning-text / info-text | 各 **700** | 各 400 |
-| link(Link ボタンの文字) | **primary/500**(primary より1段階濃い) | grey/300(grey/200 の1段階) |
+| link(Link ボタンの文字) | **primary/500**(primary より1段階濃い) | **primary/500** |
+| ヘッダー・ステータスバーの背景(`custom/*`) | ブランド: primary/400 / 白系: card | **black** |
+| ロゴ(`custom/*`) | primary/400 / ブランド背景では白 | **`brand/logo-on-dark`(#00F8C6)** |
 | sidebar 系 | background に近い grey、sidebar-primary は primary/400(文字は白) | grey/800 ほか |
 
 ### チャート色の考え方
@@ -75,11 +78,13 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 
 1. 色はトークン経由で使う。値の直書きはしない。
 2. success/warning/info を文字に使うときは `success-text` / `warning-text` / `info-text`(700)を使う。500 は塗り・アイコン用。
-3. primary(`#00CCA3`)の上の文字・アイコンは白(`primary-foreground`)。コントラスト 2.07 で、GYYM の基準 2.0:1 を満たす(2026-10-15 に白で確定、2026-11-04 に基準を変更。[2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))。`brand/primary-dark` はヘッダー・リンク用。
+3. primary(`#00CCA3`)の上の文字・アイコンは白(`primary-foreground`)。コントラスト 2.07 で、GYYM の基準 2.0:1 を満たす(2026-10-15 に白で確定、2026-11-04 に基準を変更。[2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))。`brand/primary-dark` は Vega 版でのヘッダー・リンク用で、Luma 版では使わない(原則 7)。
 4. 意味を色だけで伝えない(エラーはアイコン・文言も併用)。
 5. 削除・キャンセルなど取り消せない操作(destructive)は **error 系だけ**で表す。独自の赤を作らない。
 6. 補足の文字は muted-foreground に揃える。灰色の文字を場面ごとに作らない。
-7. ステータスバー・アプリ上部のブランドバーの色は `brand/primary-dark`(`#022B2B`)。
+7. ~~ステータスバー・アプリ上部のブランドバーの色は `brand/primary-dark`(`#022B2B`)。~~ → Luma 版では、スクロール前はブランド色(primary/400)、スクロール後は白、ダークでは黒(2026-10-18 [判断](../decisions/2026-10-18-luma-color-and-component-updates.md))。
+8. アイコンの色は `base/muted-foreground` が基本。Toggle・Button・Tab bar の選択中・`GYYM/SearchInput`・キットの `Empty` だけ `primary/400`(変数は `base/primary`。[icon.md](icon.md)、2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。
+9. ライト／ダークで値が変わる変数を新しく作るときは `custom/<ライト> dark:<ダーク>` の名前にし、コード用の設定を付ける([判断](../decisions/2026-10-18-variable-naming-and-code-syntax.md))。
 
 (5〜7 の移行元: `gyym-mockup/design-system/rules.md` の A3・A4・A5)
 
