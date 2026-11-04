@@ -24,6 +24,7 @@
 ## 3. お気に入り
 
 - **MUST**: ハートを押したら、その場で ON / OFF が切り替わる。アラートを出すだけのハートは作らない。
+- 見た目(2026-10-30): OFF は線のハート(`base/muted-foreground`)、ON は塗りのハート(`base/primary`)。部品は `GYYM/FavoriteButton`(`Favorited=Off / On`)。詳しくは [icon.md](../foundations/icon.md)。
 - お気に入りは会員のみ。未ログインで押したときは「お気に入り登録にはログインが必要です」のアラートを出し、「ログイン」でログイン画面へ。
 
 ## 4. 未整合
