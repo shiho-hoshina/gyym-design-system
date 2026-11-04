@@ -46,23 +46,25 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 ### チャート色の考え方
 Primary の1色相で、明暗の差で系列を区別する。Dark は背景が暗いので、1番目を最も明るくして明暗を反転している。
 
-## 3. コントラスト(WCAG AA: 通常文字 4.5以上、大きい文字・UI部品 3以上)
+## 3. コントラスト(GYYM の基準: **2.0:1 以上**。2026-11-04 に WCAG AA の 4.5 / 3 から変更。[2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))
+
+判定は 2.0:1 を基準にしている。WCAG AA(通常文字 4.5、大きい文字・UI 部品 3)を満たすかは「AA」の列。
 
 | 組み合わせ | 比 | 判定 |
 |---|---|---|
 | foreground / background(Light) | 17.92 | OK |
 | muted-foreground / background(Light) | 4.70 | OK |
-| muted-foreground / muted(Light) | 4.37 | 基準未達だが**このままで確定** |
+| muted-foreground / muted(Light) | 4.37 | OK(AA の本文 4.5 には届かない) |
 | brand/primary-dark / primary/400 | 7.35 | OK(代替案) |
-| primary/500 / 白(link) | 2.61 | link の文字。基準未達だが、1段階上げる指定で確定 |
-| 白 / primary/400 | 2.07 | **基準未達。白文字で確定し、例外として扱う(2026-10-15)** |
+| primary/500 / 白(link) | 2.61 | OK(AA には届かない)。link の文字 |
+| 白 / primary/400 | 2.07 | OK(AA には届かない)。2026-10-15 に例外として白で確定 → 2026-11-04 の基準変更で例外ではなくなった |
 | primary/700 / 白 | 4.88 | OK(白地のリンク・テキストは 700 以上) |
 | primary/800 / primary/50(accent) | 7.34 | OK |
 | secondary/800 / secondary/400 | 5.31 | OK |
-| success/500 / 白 | 1.98 | 文字には使わない → `success-text` = success/700(4.99) |
-| warning/500 / 白 | 2.80 | 文字には使わない → `warning-text` = warning/700(5.18) |
-| info/500 / 白 | 2.77 | 文字には使わない → `info-text` = info/700(5.93) |
-| error/500 / 白(destructive-foreground は error/50) | 3.67 | **要注意: 小さい文字には不足** |
+| success/500 / 白 | 1.98 | **基準未達**。文字には使わない → `success-text` = success/700(4.99) |
+| warning/500 / 白 | 2.80 | OK(AA には届かない)。文字は従来どおり `warning-text` = warning/700(5.18) |
+| info/500 / 白 | 2.77 | OK(AA には届かない)。文字は従来どおり `info-text` = info/700(5.93) |
+| error/500 / 白(destructive-foreground は error/50) | 3.67 | OK(AA の本文 4.5 には届かない) |
 | foreground / background(Dark) | 17.92 | OK |
 | muted-foreground / background(Dark) | 7.11 | OK |
 | muted-foreground / muted(Dark) | 4.68 | OK |
@@ -73,7 +75,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 
 1. 色はトークン経由で使う。値の直書きはしない。
 2. success/warning/info を文字に使うときは `success-text` / `warning-text` / `info-text`(700)を使う。500 は塗り・アイコン用。
-3. primary(`#00CCA3`)の上の文字・アイコンは白(`primary-foreground`)。コントラスト 2.07 は基準未達だが、アクセシビリティの例外として確定(2026-10-15)。`brand/primary-dark` はヘッダー・リンク用。
+3. primary(`#00CCA3`)の上の文字・アイコンは白(`primary-foreground`)。コントラスト 2.07 で、GYYM の基準 2.0:1 を満たす(2026-10-15 に白で確定、2026-11-04 に基準を変更。[2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))。`brand/primary-dark` はヘッダー・リンク用。
 4. 意味を色だけで伝えない(エラーはアイコン・文言も併用)。
 5. 削除・キャンセルなど取り消せない操作(destructive)は **error 系だけ**で表す。独自の赤を作らない。
 6. 補足の文字は muted-foreground に揃える。灰色の文字を場面ごとに作らない。
@@ -85,7 +87,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 
 - [ ] Dark の色: GYYM 用の Dark パレットは未定義。現状は grey を一段暗い側にずらして割り当てている(background=grey/900、card=grey/800 など)。見た目の確認が必要。
 - [ ] コンポーネントごとの色の使い方(Button、Badge、Alert の各バリアント)
-- [x] primary 上の文字色 → **白で確定**([2026-10-15 の決定](../decisions/2026-10-15-primary-foreground-and-radius.md))。基準未達(2.07)はアクセシビリティの例外として扱う。どの場面まで許すかは未決
-- [ ] destructive-foreground(error/50 on error/500 が 3.67)の扱い。方針未決のまま現状維持
+- [x] primary 上の文字色 → **白で確定**([2026-10-15 の決定](../decisions/2026-10-15-primary-foreground-and-radius.md))。2026-11-04 に基準を 2.0:1 にしたので、場面を限らず使える([2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))
+- [x] destructive-foreground(error/50 on error/500 が 3.67)の扱い → 基準 2.0:1 を満たすので現状のまま([2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))
 - [ ] Figma 変数名の大文字小文字の統一、`0. GYYM` の変数説明に残る旧名「MUI for Figma」の修正
 - [ ] ネイティブアプリ(Flutter)側の色との対応(現行アプリの AppColors とは値が異なる)
