@@ -92,22 +92,56 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 
 | 部品 | 中身 |
 |---|---|
-| `GYYM/StatusBar`(Background=Default / Brand) | ステータスバーのイメージ(44px)。画面のライト／ダークに自動で追従 |
+| `GYYM/StatusBar`(Background=Default / Brand) | ステータスバーのイメージ(44px)。画面のライト／ダークに自動で追従。**全画面で Brand。スクロールしてヘッダーが白くなったときだけ Default**([navigation.md](../patterns/navigation.md) 3 章)。2026-11-10 にアイコンを HugeIcons(`full-signal` / `wifi-01` / `battery-full`)に差し替え |
 | `GYYM/Header`(State=LoggedOut / LoggedIn × Scroll=Top / Scrolled) | ロゴ + 右側のアイコンボタン、ログイン後は保有ポイント(コインのアイコン + Points プロパティ) |
 | `GYYM/Logo`(Color=Default / OnBrand) | ワードマーク。ダークでは #00F8C6 |
 | `GYYM/FacilityCard` | 写真 16:9 + 施設名(1 行)/ アクティビティ / 駅 / ポイント。幅 256px。表示切り替え: `Show Activity`、`Show Last Visit`(よく行く施設の「前回：…」)、`Show Distance`(近くの施設で、指定エリアからの距離)、`Show Action`(「同じ内容で予約」など)。2026-10-29 に追加。2026-10-30: 距離は写真の左上のバッジに変更(Badge Default・枠線なし、背景 `overlay/badge-dark` = grey/900 74%、文字とアイコンは白 `grey/0`、左にエリアのアイコン `location-01`。文字は距離だけ(例: 350m)で、`DistanceBadge` の Badge Text で変える。左上の角丸だけ 14px)。写真の右上にお気に入りボタン(`Show Favorite`、全カードで表示)。2026-10-30 から中身は `GYYM/FavoriteButton`(インスタンスの `FavoriteButton` で Off / On を切り替える) |
 | `GYYM/TabItem`・`GYYM/TabBar` | ボトムタブ。ラベルは `text-2xs/leading-none/*` |
 | `GYYM/SearchInput`(Variant=Default / Outline × State=Empty / Empty Focus / Default / Focus / Typing / Typing Scrolled / Filled) | キーワード入力欄。高さ 44px。**プレースホルダー(「エリア、アクティビティ、キーワード」)はチップが 0 件のときだけ表示**(State=Empty / Empty Focus)。チップがあるときは出さない。プレースホルダーは `Placeholder` プロパティ、入力した言葉は `Keywords` スロットの中の文字(`Keyword`)。**チップは用意されたマスタデータを選んだときだけ使い、自由入力の言葉は Keyword で表示する。キーワードは語数に制限をかけず、続くときは 12px 空けて並べる**(スロットの中の Keyword を複製して増やす)。**全体は常に左寄せ(チップやキーワードの数で右に寄らない)。はみ出して入力位置が隠れそうなときだけ横スクロールし、先頭側を左の外へ流す**。Figma では収まる間は `Typing`、はみ出したときは `Typing Scrolled`(スクロールした瞬間の絵。内部が右揃えなのは描画の都合で、実装で右寄せにする意味ではない)。条件のチップ(Combobox の Multiple Selection Item、元の高さ 32px のまま)とキーワードを 1 行で横スクロール。**背景は置き場所で使い分ける**: `Variant=Default`(背景 `base/input`、グレー)は検索条件のドロワー(D4、`GYYM/Drawer`)の中だけ。`Variant=Outline`(背景 `base/background`、白 + 枠線 `base/input`)は TOP の検索カードと検索結果一覧。2026-10-30 |
 | `GYYM/Drawer` | 検索条件のドロワー。Header / Content / Footer はスロット |
+| `GYYM/ShopCard` | 検索結果一覧の店舗カード。写真 2 枚 + 点のインジケーター + お気に入り(`GYYM/FavoriteButton`、2026-11-06 に差し替え)/ 店舗名・評価・アクセス / PlanList スロット(`GYYM/PlanItem` を最大 3 件)/ フッター「すべてのプランを見る（総件数）」(`Show Footer`)。仕様は [patterns/search-filter.md](../patterns/search-filter.md) 3-3 |
+| `GYYM/PlanItem`(Type=Schedule / Ticket) | 店舗カードの中のプラン行。写真 100px + バッジ・プラン名・時間とポイント。Schedule は時間の枠(最大 5 +「もっと見る」、横スクロール)、Ticket は「残n席」+「入場チケットを購入する」。最後の行は `Show Divider=false`。仕様は 3-4 |
 | `GYYM/SearchCard` | TOP の検索カード。SearchInput(Outline)+ アクティビティのショートカット(`Show Shortcuts`、押すとその場で検索欄にチップを足す)+ 検索ボタン(「この条件で検索する」)。2026-10-29。2026-10-30 に日付の行(`Show Dates`)を削除 |
 | `GYYM/ActivityShortcut`(State=Default / Selected) | 検索カードのアクティビティ(アイコン + ラベル)。Selected は背景 `base/accent`。2026-10-29 |
-| `GYYM/DateChip`(Type=Weekday / Saturday / Sunday / Pick × State=Default / Selected) | 検索カードの日付の選択肢。土曜は `base/info-text`、日曜は `base/warning-text`。2026-10-29。**2026-10-30 に検索カードから日付の行を削除したため、今はどこにも使っていない**(部品は残している) |
 | `GYYM/FavoriteButton`(Favorited=Off / On) | お気に入りボタン(Button Outline icon-sm)。Off: 線のハート `base/muted-foreground`。On: 塗りのハート `GYYM/Icon/favourite-filled`、`base/primary`。施設カードの写真の右上に入れている。2026-10-30 |
 | `GYYM/Icon/favourite-filled` | 塗りのハートのアイコン(16px)。HugeIcons の `favourite` の線を内側まで塗ったもの。色は `base/primary`。2026-10-30 |
-| `GYYM/SectionHeader` | セクション見出し(text-base bold)。見出しのすぐ右(12px 空ける)に `Show Count`(件数「全 X 件」、text-sm・muted-foreground、押せない)か `Show Inline Link`(見出し横のリンク。例: 近くの施設の「現在地を許可」。`Inline Link` のラベルで文言を変える)。右端は `Show Action`(Link ボタン「もっと見る」「すべて見る」、押すと一覧へ)。件数と右端のボタンは同時に出してよい。2026-10-29 作成、2026-10-30 に件数の位置を見出しの横へ変更し、`Show Inline Link` を追加 |
+| `GYYM/SectionHeader` | セクション見出し(text-base bold)。見出しのすぐ右(12px 空ける)に `Show Count`(件数「全 X 件」、text-sm・muted-foreground、押せない)か `Show Inline Link`(見出し横のリンク。今は TOP で使っていない(2026-11-04 に「現在地を許可」を取りやめ)。`Inline Link` のラベルで文言を変える)。右端は `Show Action`(Link ボタン「もっと見る」「すべて見る」、押すと一覧へ)。件数と右端のボタンは同時に出してよい。2026-10-29 作成、2026-10-30 に件数の位置を見出しの横へ変更し、`Show Inline Link` を追加 |
 | `GYYM/ActivityTile` | 「アクティビティから探す」の写真(1:1、角丸 14)+ ラベル。2026-10-29 |
 | `GYYM/InfoBanner` | お知らせ・キャンペーンの枠(運営が出し分け)のプレースホルダー。2026-10-29 |
 | `GYYM/NestedCheckbox`(Open=No / Yes)・`/Parent`・`/Child` | チェックボックス兼アコーディオン(分類 + 配下)。選べない行は `State=Disabled`、最後の行は `Show Separator` をオフ。shadcn の Collapsible + Checkbox。[2026-10-21 の判断](../decisions/2026-10-21-nested-checkbox-collapsible.md) |
+
+### 新しい画面を作るときの確認(2026-11-10)
+
+HTML モックから取り込んだ画面を直したときに見つかった間違い。新しい画面でも同じところを確認する。
+
+- [ ] アイコンは HugeIcons(`HugeIcon / *`)か `GYYM/Icon/*` だけ。手描きの SVG・Lucide が残っていない。意味ごとのアイコンは [foundations/icon.md](../foundations/icon.md) 2 章の表に合わせる
+- [ ] ステータスバーは `GYYM/StatusBar` の `Background=Brand`
+- [ ] ボトムタブの選択中のタブは、アイコンもラベルも `base/primary`(画面側で色を上書きしていない)
+- [ ] 画面内タブは `Tabs` の `Variant=Line`、左右の余白 0 で画面の幅いっぱい
+- [ ] お気に入りは `GYYM/FavoriteButton`。ハートのアイコンを直接置いたり、色を上書きしたりしていない
+- [ ] ライブラリを公開した後は、画面ファイルで更新を受け入れる(古い版の部品のままにしない)
+- [ ] すべての色(塗り・線・文字・影)が Luma の変数かエフェクトスタイルにつながっている。グラデーションや直書きの色がない([color.md](../foundations/color.md) 原則 1)
+- [ ] 画面の背景は `base/background`(白)。画面のフレームにも、本文を包む全幅の枠にも `grey/50` を使っていない
+- [ ] 状態によって中身が変わる画面は、状態ごとに別のアートボードに分けている(1 枚に全部の状態を重ねていない。下の「表示パターンの分け方」)
+
+### 表示パターンの分け方(2026-11-11)
+
+- **MUST**: 状態(ポイントが足りる / 足りない、予約前 / 予約済み、タブの選択など)で中身が変わる画面は、**状態ごとに別のアートボードを作る**。1 つのアートボードに、すべての状態の見出し・ブロック・ボタンを並べて置かない。TOP(C1 / C2、予約あり / なし)と同じ作り方。
+  - 理由: HTML モックは状態を 1 ファイルで出し分けているため、そのまま取り込むと全部の状態が 1 枚に縦に並び、同じ内容が重複して見えた(E1・E5・E7)。1 枚 = その状態で実際に見える 1 画面にする。
+- **名前**: `<画面ID>-<番号> <画面のタイトル>(<状態>)`。例: `E1-2 予約を確定(ポイント不足)`、`E5-3 リクエストの詳細(承認・ポイント足りる)`、`E7-2 予約一覧(過去)`。状態がない画面は今までどおり `<画面ID> <名前>`。
+- **並べ方**: 同じ画面のパターンは、横に続けて並べる(間隔 80px)。番号は利用者が通る順(予約前 → 予約済み → 過去、送信直後 → 確認中 → 承認 → 不承認 など)。
+- **中身**: それぞれのアートボードには、その状態で見えるものだけを置く。ヘッダーのタイトルや戻るボタンも状態に合わせる(例: E5 の送信直後は「リクエスト完了」で戻るなし)。画面内タブで切り替える画面は、選んでいるタブごとに 1 枚にし、`Tabs` の選択中も合わせる。
+- 画面の高さは中身に合わせる(最低 812px。ボタンの帯は下端に置く)。
+- 状態の一覧は、HTML モックの出し分け(`?state=`、`?status=`、`?funds=short`、`data-panel` など)から読み取る。
+
+
+### 画面に置いた部品のレイヤー名(2026-11-06)
+
+- **MUST**: 画面に置いた部品(インスタンス)のレイヤー名は、**部品名そのまま**にする(Figma で部品を置いたときの初期値。例: `GYYM/TabBar`、`GYYM/AppBar`、`Button`、`Badge`)。用途(「戻る」など)や役割名(`BackButton` など)は付けない。
+  - 2026-11-06 に Native APP ‐ Renewal の全ページ(old / ぼつ / 検討 のセクションを除く)で 532 個を揃えた。HTML から取り込んだときの小文字の名前(`button`、`input`、`tabbar` など)もこのとき直した。
+  - 画面のフレームとして置いた部品(D4 の状態別の `GYYM/Drawer` など)は、画面名なのでそのまま。
+  - TOP の画面に残っていた旧名の `GYYM/Header`(ライブラリの古い版)は、同じ部品の最新版 `GYYM/AppBar`(Type=Home)に差し替えた。
+- HTML の class 名も同じ考え方で揃えている(shadcn の部品名。対応表は `gyym-mockup/docs/css-components.md`)。
 
 ### 部品にするルール(2026-10-29)
 

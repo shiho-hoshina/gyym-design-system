@@ -76,7 +76,14 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 
 ## 4. 使い方の原則(暫定)
 
-1. 色はトークン経由で使う。値の直書きはしない。
+1. **MUST: 色は Luma ライブラリで定義された変数だけを使う。** 値の直書き(変数につながっていない色)はしない(2026-11-11 [判断](../decisions/2026-11-11-design-system-colors-only.md))。
+   - 対象は塗り・線・文字(一部の文字だけ色を変える場合も含む)・影の色のすべて。
+   - **グラデーションは使わない。** 変数につなげられないため、単色の変数にする。
+   - **影はライブラリのエフェクトスタイル(`shadow/sm`、`shadow/md` など)を使う。** スタイルに合わないときも、影の色は `shadow/*/color` などの変数につなぐ。
+   - 半透明の色は、変数自体にアルファを持つもの(`alpha/*`、`overlay/badge-dark` など)を使う。暗くする幕のように変数がないものは、黒(`tailwind colors/base/black`)につないで、塗りの不透明度で調整する。
+   - 使いたい色がライブラリにないときは、画面で作らない。ライブラリに変数を足して公開してから使う([判断の記録](../decisions/)も残す)。
+     - **MUST: ライブラリに色(変数)を足すときは、必ず担当者の承認を得る。** 承認の前に足したり、画面で仮の色を使ったりしない。
+   - Vega 版など、ほかのライブラリの変数も使わない。
 2. success/warning/info を文字に使うときは `success-text` / `warning-text` / `info-text`(700)を使う。500 は塗り・アイコン用。
 3. primary(`#00CCA3`)の上の文字・アイコンは白(`primary-foreground`)。コントラスト 2.07 で、GYYM の基準 2.0:1 を満たす(2026-10-15 に白で確定、2026-11-04 に基準を変更。[2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))。`brand/primary-dark` は Vega 版でのヘッダー・リンク用で、Luma 版では使わない(原則 7)。
 4. 意味を色だけで伝えない(エラーはアイコン・文言も併用)。
@@ -85,6 +92,9 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 7. ~~ステータスバー・アプリ上部のブランドバーの色は `brand/primary-dark`(`#022B2B`)。~~ → Luma 版では、スクロール前はブランド色(primary/400)、スクロール後は白、ダークでは黒(2026-10-18 [判断](../decisions/2026-10-18-luma-color-and-component-updates.md))。
 8. アイコンの色は `base/muted-foreground` が基本。Toggle・Button・Tab bar の選択中・`GYYM/SearchInput`・キットの `Empty` だけ `primary/400`(変数は `base/primary`。[icon.md](icon.md)、2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。
 9. ライト／ダークで値が変わる変数を新しく作るときは `custom/<ライト> dark:<ダーク>` の名前にし、コード用の設定を付ける([判断](../decisions/2026-10-18-variable-naming-and-code-syntax.md))。
+10. **画面の背景は白(`base/background`)にする**(2026-11-11 [判断](../decisions/2026-11-11-screen-patterns-and-background.md))。画面のフレームと、本文を包む全幅の枠の両方。灰色(`grey/50` など)の背景の上に白い区画を並べる作りにはしない。区切りが必要なときは余白・`Separator`・カードの枠線で表す。
+   - 例外: ブランド色を背景にする TOP(C1 / C2)の上部(原則 7)。
+   - 完了画面などでも、背景のグラデーションで演出しない(E3 予約完了のグラデーションを 2026-11-11 に白にした)。
 
 (5〜7 の移行元: `gyym-mockup/design-system/rules.md` の A3・A4・A5)
 

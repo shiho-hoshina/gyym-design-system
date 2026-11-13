@@ -1,7 +1,7 @@
 # アイコン(初稿・暫定)
 
 - 正: Figma「for GYYM_shadcn/ui kit for Figma - Luma - May 2026」
-- 状態: **暫定**。色のルールだけ先に決めた(2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。形・サイズ・線の太さは未作成。
+- 状態: **暫定**。色のルール(2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))と、使うアイコンライブラリ・意味ごとのアイコン(2026-11-10 [判断](../decisions/2026-11-10-icon-statusbar-tabs-unification.md))を決めた。線の太さは未作成。
 
 ## 1. 色
 
@@ -19,8 +19,9 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 |---|---|---|
 | Toggle | Default・Outline の全状態(Disabled を除く) | **Toggle Group** の中の Toggle は基本色のまま |
 | Button | Outline・Ghost・Link のアイコン(Disabled を除く) | Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタン(`GYYM/FavoriteButton`)は下の別ルール** |
-| Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`) | 選択していないタブは基本色 |
+| Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`)。**アイコンとラベルの両方**を `base/primary` にする(2026-11-10) | 選択していないタブは基本色 |
 | `GYYM/SearchInput` | 先頭の検索アイコン | クリア(×)とチップの ⊗ は基本色 |
+| `GYYM/ActivityShortcut`(検索カードのアクティビティ) | アイコン(`State=Default`・`Selected` とも)(2026-11-13) | — |
 | キットの `Empty`(空状態) | `Empty Header` に入れるアイコン(2026-10-30) | — |
 
 ### お気に入りのハート(`GYYM/FavoriteButton`、2026-10-30)
@@ -31,6 +32,8 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | ON(`Favorited=On`) | 塗りのハート(`GYYM/Icon/favourite-filled`、GYYM で作ったもの) | `base/primary`(線も塗りも) |
 
 - Button Outline の中にあるが、Button の例外(primary)にはしない。OFF と ON の差をはっきりさせるため。
+- **MUST**: カードや一覧の行に置くお気に入りは、**どの画面でも `GYYM/FavoriteButton` を置く**(TOP の施設カード、検索結果の店舗カード、お気に入り一覧 F1 など)。ハートのアイコン(`GYYM/Icon/favourite-filled` や HugeIcons `favourite`)を直接置いたり、色を上書きしたりしない(2026-11-10)。
+  - 理由: HTML モックから取り込んだ F1 で、ハートのアイコンを直接置き、旧デザインのピンクが残っていた。部品を置けば形・大きさ(32px の白い丸)・色が TOP とそろう。
 
 - この表は 2026-10-29 時点の想定。ほかの画面を作る中で増える見込み。増やすときはこの表と[判断の記録](../decisions/2026-10-29-icon-color.md)を更新する。
 - アイコン専用の変数(例: `icon/default`、`icon/accent`)を作るかどうかは未決。今は既存の用途の変数(`base/muted-foreground`、`base/primary`)につなぐ。パレットの変数(`Primary/400` など)には直接つながない。
@@ -55,10 +58,59 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 - 状態を表すアイコン(Alert の destructive など): その状態の色
 - ロゴ: [color.md](color.md) のロゴの色
 
-## 2. 未決事項
+## 2. 使うアイコン(2026-11-10)
+
+- **MUST**: アイコンは Luma ライブラリの **HugeIcons**(「HugeIcons」ページ、`HugeIcon / <名前>`)から選ぶ。Lucide など、ほかのアイコンライブラリや手描きの SVG は使わない。
+  - **MUST**: HugeIcons になくて必要なアイコンは、新しく作り、**Luma ライブラリに `GYYM/Icon/<名前>` の部品として保存して公開してから**画面で使う。画面の中で直接描いたり、ほかのライブラリから持ってきたりしない(今あるのは塗りのハート `GYYM/Icon/favourite-filled` だけ)。
+    - 作るときは HugeIcons と同じ見た目にそろえる(24px の枠、線の太さ・角の丸みを HugeIcons に合わせる)。色は変数につなぐ。
+    - 作ったら、下の対応表と [figma/library.md](../figma/library.md) の GYYM 部品の表に足す。
+  - キットの部品の中に Lucide が入っていたら、同じ意味の HugeIcons に差し替える(2026-11-10 に `GYYM/StatusBar` と `GYYM/AppBar` を差し替えた)。
+- **MUST**: 同じ意味には、どの画面でも同じアイコンを使う。新しい画面では下の表から選び、表にない意味を使ったら表に足す。
+
+| 意味 | HugeIcons | メモ |
+|---|---|---|
+| 戻る | `arrow-left-02` | `GYYM/AppBar` の中 |
+| 次へ・一覧の行の右端 | `arrow-right-01-round` | 20px |
+| 閉じる・取り消す(×) | `cancel-01` | |
+| 追加(+) | `add-01` | |
+| チェック(線だけ) | `tick-02` | |
+| 完了・できること(丸のチェック) | `checkmark-circle-02` | |
+| 検索 | `search-01` | |
+| 日付・予約 | `calendar-03` | |
+| 予約なし(空の状態) | `calendar-remove-02` | TOP(C2)の「予約中」の空の状態。32px |
+| 時間・ポイントの期限 | `clock-01` | |
+| 待ち・審査中 | `hourglass` | |
+| 読み込み中 | `loading-03` | |
+| 通知 | `notification-01` | `GYYM/AppBar` の中 |
+| 設定 | `setting-07` | |
+| パスワード・ロック | `square-lock-02` | |
+| メール | `mail-01` | |
+| 支払い・カード | `credit-card` | |
+| ユーザー・アカウント | `user` | **同じ名前の部品が 2 つある**。`GYYM/TabBar` のマイページと同じもの(key `a86f62b4…`)を使う |
+| 編集 | `pencil-edit-02` | |
+| レビューを書く | `message-edit-01` | Claude の判断で選んだ |
+| 評価の星 | `star` | 線と塗りの両方を色にする(塗りの星にする) |
+| お気に入り | `favourite`(OFF)/ `GYYM/Icon/favourite-filled`(ON) | 画面には `GYYM/FavoriteButton` で置く(1 章) |
+| 共有 | `share-08` | |
+| その他のメニュー(縦の三点) | `more-vertical` | |
+| 情報・補足 | `information-circle` | |
+| 注意(三角) | `alert-02` | |
+| エラー(丸) | `alert-circle` | |
+| ステータスバー | `full-signal` / `wifi-01` / `battery-full` | `GYYM/StatusBar` の中 |
+
+- 表の「意味」は Claude が HTML モックの SVG から読み取って決めたもの。違う意味のアイコンに見えたら直す。
+
+### 大きさ
+
+- 基本は 20px(一覧の行・ボタンの中)、ボタン `icon-sm` の中は 16px、ボトムタブは 24px。
+- 空の状態・完了画面などで大きく見せるアイコンは 32 / 48 / 64 / 80px から選ぶ。
+- アイコンの外側の枠と、中の絵の大きさがずれないようにする(HTML から取り込んだときは、枠より絵が小さいことがあった)。
+
+## 3. 未決事項
 
 - [ ] アイコン専用の変数を作るか(作る場合は Light / Dark で値を分けるか)
 - [ ] `primary/400` を使う部品の追加(ほかの画面 UI を検討しながら決める)
 - [ ] ダークの画面での見え方の確認
 - [x] `primary/400` のアイコンの、白背景でのコントラスト(2.07)→ GYYM の基準 2.0:1 を満たす([2026-11-04 の決定](../decisions/2026-11-04-contrast-minimum.md))。小さいアイコンで見えにくくないかは、実機で確認する
-- [ ] 形・サイズ・線の太さ・使うアイコンライブラリ
+- [x] 使うアイコンライブラリ → HugeIcons(2 章、2026-11-10)
+- [ ] 線の太さ(今は HugeIcons の標準のまま)

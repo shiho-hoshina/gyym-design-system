@@ -53,3 +53,9 @@
 
 - キットの `Empty` の `Empty Header` に入れるアイコンは、例外として `base/primary` にする。2026-10-29 に muted-foreground にしたもの(上の「Figma で直したところ」)から変更。
 - 使っている場所: TOP の予約中の施設(CalendarX2)・よく行く施設(History)の空状態([patterns/home.md](../patterns/home.md))。
+
+## 追記: 検索カードのアクティビティのアイコン(2026-11-13)
+
+- 決定者: shiho-hoshina
+- `GYYM/ActivityShortcut` のアイコンは、例外として `base/primary` にする。検索の入り口(`GYYM/SearchInput` の検索アイコン)と同じ扱い。
+- 経緯: 部品の説明文は「基本色(muted-foreground)」、実際の色は `base/primary` で食い違っていた。実際の色を正とし、説明文を直した。

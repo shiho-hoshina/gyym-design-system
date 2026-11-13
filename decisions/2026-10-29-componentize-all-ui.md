@@ -19,7 +19,7 @@
 |---|---|
 | 検索カード | `GYYM/SearchCard`(新規)。中の検索欄は `GYYM/SearchInput` |
 | 検索カードのアクティビティ | `GYYM/ActivityShortcut`(新規) |
-| 検索カードの日付(今は非表示) | `GYYM/DateChip`(新規)。2026-10-30 に検索カードから日付の行を削除 |
+| 検索カードの日付(今は非表示) | `GYYM/DateChip`(新規)。2026-10-30 に検索カードから日付の行を削除。2026-11-04 にライブラリから部品も削除済み |
 | セクション見出し | `GYYM/SectionHeader`(新規) |
 | アクティビティから探すのタイル | `GYYM/ActivityTile`(新規) |
 | お知らせ枠 | `GYYM/InfoBanner`(新規) |
