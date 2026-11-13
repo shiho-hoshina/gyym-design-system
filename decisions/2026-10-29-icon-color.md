@@ -59,3 +59,10 @@
 - 決定者: shiho-hoshina
 - `GYYM/ActivityShortcut` のアイコンは、例外として `base/primary` にする。検索の入り口(`GYYM/SearchInput` の検索アイコン)と同じ扱い。
 - 経緯: 部品の説明文は「基本色(muted-foreground)」、実際の色は `base/primary` で食い違っていた。実際の色を正とし、説明文を直した。
+
+## 追記: 評価の星とプランの特典のチェック(2026-11-13)
+
+- 決定者: shiho-hoshina
+- 星を並べて評価を表すところは、塗った星を `base/secondary`、空の星を `base/muted-foreground` にする(例外)。それまでの画面は空の星が `base/border` だった。店舗カードの評価のように星 1 つを数字に添えるだけのものは、基本色のまま(Claude の解釈)。
+- ポイント購入プラン(I11)の特典の行の先頭のチェックは、例外として `base/primary` にする。
+- きっかけ: Native APP ‐ Renewal の全画面のアイコンを点検した結果(2026-11-13)。

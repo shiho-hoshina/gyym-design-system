@@ -35,7 +35,7 @@
 
 | ID | 観点 | iOS の期待 | 違和感度 | GYYM の方針 |
 |---|---|---|---|---|
-| C-1 | 画面内の切り替え | Segmented Control(角丸の囲み) | Med | ~~セグメントコントロールに統一~~ → **Tabs の Line(下線)、画面の幅いっぱい**に変更(2026-11-10 [判断](../../../decisions/2026-11-10-icon-statusbar-tabs-unification.md))。HIG からは外れる |
+| C-1 | 画面内の切り替え | Segmented Control(角丸の囲み) | Med | ~~セグメントコントロールに統一~~ → **Tabs の Line(下線)**に変更(2026-11-10 [判断](../../../decisions/2026-11-10-icon-statusbar-tabs-unification.md))。タブは中身の幅で、入りきらないときは横スクロール(2026-11-13 [判断](../../../decisions/2026-11-13-tabs-scrollable.md))。HIG からは外れる |
 | C-2 | 入力欄のフォーカス | フォーカスリングは出ない | Med | 従う(枠線の色が変わるだけにする) |
 | C-3 | 日時の選択 | UIDatePicker(ホイール / カレンダー) | Low | ハーフモーダルのチップ + リストから選ぶ形を採用。日時の自由入力はしない |
 | C-4 | スイッチ | ON は system green | Low | ブランドの色を許容(2026-06-29。ブランド都合で HIG から外す例) |

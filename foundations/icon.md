@@ -18,22 +18,38 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | 部品 | 対象 | 対象外 |
 |---|---|---|
 | Toggle | Default・Outline の全状態(Disabled を除く) | **Toggle Group** の中の Toggle は基本色のまま |
-| Button | Outline・Ghost・Link のアイコン(Disabled を除く) | Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタン(`GYYM/FavoriteButton`)は下の別ルール** |
+| Button | Outline・Ghost・Link のアイコン(Disabled を除く) | Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタンは下の別ルール** |
 | Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`)。**アイコンとラベルの両方**を `base/primary` にする(2026-11-10) | 選択していないタブは基本色 |
 | `GYYM/SearchInput` | 先頭の検索アイコン | クリア(×)とチップの ⊗ は基本色 |
 | `GYYM/ActivityShortcut`(検索カードのアクティビティ) | アイコン(`State=Default`・`Selected` とも)(2026-11-13) | — |
+| ポイント購入プランの特典の一覧(I11) | 特典の行の先頭のチェック(`tick-02`)(2026-11-13) | — |
 | キットの `Empty`(空状態) | `Empty Header` に入れるアイコン(2026-10-30) | — |
 
-### お気に入りのハート(`GYYM/FavoriteButton`、2026-10-30)
+### お気に入りのハート(2026-10-30、部品は 2026-11-13 に変更)
 
-| 状態 | アイコン | 色 |
+お気に入りボタンは、キットの **Button(`Variant=Outline`・`Size=icon-sm`、32px の白い丸)** の中のアイコンを差し替えて作る。GYYM 独自のボタン部品は作らない(2026-11-13 に `GYYM/FavoriteButton` を廃止。[判断](../decisions/2026-11-13-favorite-button-to-kit-button.md))。
+
+| 状態 | Button の中のアイコン | 色 |
 |---|---|---|
-| OFF(`Favorited=Off`) | 線のハート(HugeIcons `favourite`) | `base/muted-foreground` |
-| ON(`Favorited=On`) | 塗りのハート(`GYYM/Icon/favourite-filled`、GYYM で作ったもの) | `base/primary`(線も塗りも) |
+| OFF | 線のハート(HugeIcons `favourite`) | `base/muted-foreground`(Button Outline の初期の primary から上書きする) |
+| ON | 塗りのハート(`GYYM/Icon/favourite-filled`、GYYM で作ったもの) | `base/primary`(線も塗りも) |
 
 - Button Outline の中にあるが、Button の例外(primary)にはしない。OFF と ON の差をはっきりさせるため。
-- **MUST**: カードや一覧の行に置くお気に入りは、**どの画面でも `GYYM/FavoriteButton` を置く**(TOP の施設カード、検索結果の店舗カード、お気に入り一覧 F1 など)。ハートのアイコン(`GYYM/Icon/favourite-filled` や HugeIcons `favourite`)を直接置いたり、色を上書きしたりしない(2026-11-10)。
-  - 理由: HTML モックから取り込んだ F1 で、ハートのアイコンを直接置き、旧デザインのピンクが残っていた。部品を置けば形・大きさ(32px の白い丸)・色が TOP とそろう。
+- **MUST**: カードや一覧の行・写真の上に置くお気に入りは、**どの画面でも上の Button(Outline・icon-sm)で置く**(TOP の施設カード、検索結果の店舗カード、お気に入り一覧 F1、施設詳細 D5 など)。ハートのアイコンを Button の外に直接置かない。色は上の表の 2 つだけにする(2026-11-10、2026-11-13 更新)。
+  - OFF の `base/muted-foreground` は、「画面で部品のアイコンの色を上書きしない」の**例外**として、上書きしてよい(2026-11-13)。
+  - `GYYM/FacilityCard`・`GYYM/ShopCard` の中にはこの Button が入っているので、カードを置くときは中の Button のアイコンを差し替えて OFF / ON を切り替える。
+  - 理由: HTML モックから取り込んだ F1 で、ハートのアイコンを直接置き、旧デザインのピンクが残っていた。形・大きさ(32px の白い丸)・色を TOP とそろえるため。
+
+### 評価の星(2026-11-13)
+
+星を並べて評価を表すところ(レビューの投稿・詳細・一覧・編集 G1〜G3 など)は、上の基本色・例外とは別に、次の色にする。
+
+| 状態 | 色 |
+|---|---|
+| 塗った星(評価に入る星) | `base/secondary`(線も塗りも) |
+| 空の星(評価に入らない星) | `base/muted-foreground` |
+
+- 店舗カードの評価のように、星 1 つを数字の横に添えるだけのものは、このルールではなく基本色(`base/muted-foreground`)のまま([patterns/search-filter.md](../patterns/search-filter.md) の店舗カード)。
 
 - この表は 2026-10-29 時点の想定。ほかの画面を作る中で増える見込み。増やすときはこの表と[判断の記録](../decisions/2026-10-29-icon-color.md)を更新する。
 - アイコン専用の変数(例: `icon/default`、`icon/accent`)を作るかどうかは未決。今は既存の用途の変数(`base/muted-foreground`、`base/primary`)につなぐ。パレットの変数(`Primary/400` など)には直接つながない。
@@ -90,7 +106,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | 編集 | `pencil-edit-02` | |
 | レビューを書く | `message-edit-01` | Claude の判断で選んだ |
 | 評価の星 | `star` | 線と塗りの両方を色にする(塗りの星にする) |
-| お気に入り | `favourite`(OFF)/ `GYYM/Icon/favourite-filled`(ON) | 画面には `GYYM/FavoriteButton` で置く(1 章) |
+| お気に入り | `favourite`(OFF)/ `GYYM/Icon/favourite-filled`(ON) | 画面には Button(Outline・icon-sm)の中に入れて置く(1 章) |
 | 共有 | `share-08` | |
 | その他のメニュー(縦の三点) | `more-vertical` | |
 | 情報・補足 | `information-circle` | |
