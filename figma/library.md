@@ -58,6 +58,7 @@ primary-foreground は白(`grey/0`)で確定(2026-10-15)。`brand/primary-dark` 
 | `GYYM/ActivityOptionRow` | shadcn Item + 字下げ Checkbox + Separator | D4'' |
 
 shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Switch, Item, Separator, Aspect Ratio, Lucide アイコン)はキットのものをそのまま使う。
+- 例外: `Badge` に `Variant=Fitness`・`Variant=Wellness` を足し、`Outline` の文字を grey/600(`custom/grey-600 dark:grey-300`)、アイコンを `base/muted-foreground` にした(2026-11-13。[badge-and-chip.md](../components/badge-and-chip.md))。
 
 ## 6. 部品を作る・使うときの注意
 
