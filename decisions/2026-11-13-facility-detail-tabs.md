@@ -43,6 +43,13 @@
    - 持ち物はキットの `Item`(`Variant=Default`・`Size=sm`)を縦に並べ、先頭にチェック(`tick-02`)。文は行数を制限しない。
    - チェックの色は `base/muted-foreground` にした(キットの `Item / Media` の初期値は `base/foreground` だが、アイコンの基本色に合わせた。HTML も薄い色)。
 
+## 修正(2026-11-16、ユーザーの依頼)
+
+- プログラムの行(`Program List`)とスケジュールの枠(`Slots`)の間隔を 8px → 12px(`spacing/3`)にした。D5・D5-2・D5-3・D6・D6-2。
+- プログラムの行の写真を上揃えにした。キットの `Item` の `Flex` は上揃え(MIN)なのに、画面のインスタンスで中央揃えに上書きしていたため、部品に合わせた。
+  - 右端の矢印だけは上下中央にする(同日、ユーザーの判断)。ルールは [card-and-list.md](../components/card-and-list.md) 4 章。
+- アイコンの色を [icon.md](../foundations/icon.md) の基本色にそろえた。プログラムの行の右端の矢印と、施設情報の所在地のピン(`location-01`)が `base/foreground` だったので `base/muted-foreground` にした。
+
 ## 残っていること
 
 - [x] D6 のタブは 4 つにする(同日、ユーザーが決定)。
