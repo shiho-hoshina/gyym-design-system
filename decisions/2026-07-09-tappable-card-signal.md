@@ -1,5 +1,7 @@
 # 角丸 + 枠線は「触れる」サイン(2026-07-09)
 
+> **2026-11-16 にやめた。** [Item・Card・Field の使い分け](2026-11-16-item-card-field.md)に置き換えた。
+
 - 決定者: 記載なし(ユーザー指示による訂正あり)
 - 移行元: `gyym-mockup/docs/CHANGELOG.md` 742〜826 行目。モックアップの rules.md B8
 - 影響: [components/card-and-list.md](../components/card-and-list.md)

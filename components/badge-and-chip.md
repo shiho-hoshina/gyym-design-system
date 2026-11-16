@@ -41,3 +41,5 @@
 - 選び方は場面で変える(詳細は [`../patterns/search-filter.md`](../patterns/search-filter.md)):
   - 複数選べる条件 → 押すたびに選択 / 解除
   - 1 つだけ選ぶもの(日付など)→ 単一選択
+- **MUST**: 1 つだけ選んで一覧を絞り込むチップ(D5・D6 のスケジュールの日付など)は、キットの **`Toggle Group`**(`Type=With Spacing`、横並び)に **`Toggle`**(`Variant=Outline`・`Size=sm`、アイコンなし)を並べて作る。選んでいるものは `State=Pressed`(背景 `base/accent`・枠線 `base/primary`・文字とアイコン `base/accent-foreground`。2026-11-16、ユーザーの判断。[判断](../decisions/2026-11-16-date-toggle-group.md))。
+  - `Button` は使わない。Button は操作を実行する部品で、選んでいる状態を持たない。選んでいるものを `Default`(緑の塗り)にすると、主ボタン(「予約」など)と見分けがつかなくなる。

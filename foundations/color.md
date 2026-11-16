@@ -45,7 +45,19 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 | link(Link ボタンの文字) | **primary/500**(primary より1段階濃い) | **primary/500** |
 | ヘッダー・ステータスバーの背景(`custom/*`) | ブランド: primary/400 / 白系: card | **black** |
 | ロゴ(`custom/*`) | primary/400 / ブランド背景では白 | **`brand/logo-on-dark`(#00F8C6)** |
+| Alert の背景 / 枠線 / タイトル・アイコン / 説明(`custom/*`。2026-11-16) | 案内(`Default`): info の 50 / 200 / **800** / 700。注意(`Warning`): warning の 50 / 200 / **800** / 700。エラー(`Destructive`): error/50 / error/200 / `base/destructive` / `base/destructive` | 背景はどれも **card**(grey/800)。枠線は各色の **900**(エラーは error/800)、タイトル・アイコンは各色の **300**(エラーは `base/destructive`)、説明は各色の 200 |
 | sidebar 系 | background に近い grey、sidebar-primary は primary/400(文字は白) | grey/800 ほか |
+
+### Alert の色(2026-11-16)
+
+- 変数: `custom/info-50 dark:card`(背景)、`custom/info-200 dark:info-900`(枠線)、`custom/info-800 dark:info-300`(タイトル・アイコン)、`custom/info-700 dark:info-200`(説明)。注意は `custom/amber\50 dark:card`・`custom/amber\200 dark:amber\900`・`custom/amber\800 dark:amber\300`・`custom/amber\700 dark:amber\200`(`amber` の名前だが中身は warning のパレット)。エラーは `custom/error-50 dark:card`・`custom/error-200 dark:error-800`。
+- ダークモードの背景は、色の面にせず `card` にして、枠線と文字だけに色を付ける。info/900・warning/900 の面は重く見えたため(ユーザーの依頼で Claude が決めた)。
+- タイトル・アイコンを説明より 1 段濃い色(Light は 800、Dark は 300)にし、色味(青・オレンジ)が一目で分かるようにする(2026-11-16 の見直し。ユーザーの依頼で Claude が決めた)。
+  - はじめは Light のタイトルを 900(info/900 は紺に近く、青の「案内」らしさが弱い)、Dark のタイトルを 50(ほぼ白で色がない)にしていた。
+  - Dark の注意は、枠線を warning/800 にしていたが、赤みが強くエラーと紛れたため、warning/900 の控えめな枠線にし、色はタイトル(warning/300)で見せる。
+  - コントラスト(背景との比): Light のタイトル info/800 = 7.09・warning/800 = 6.88、説明 info/700 = 5.57・warning/700 = 4.88。Dark のタイトル info/300 = 9.25・warning/300 = 9.15、説明 200 = 11.6・11.4。
+  - `custom/amber\200 dark:amber\900` の Dark は、名前と違って warning/800 を指していたので、名前どおり warning/900 に直した。
+- キットの `Destructive` は、ダークモードで明るいピンクの背景(`destructive-foreground` = error/50)になっていたので、エラー用の背景と枠線の変数に付け替えた。
 
 ### チャート色の考え方
 Primary の1色相で、明暗の差で系列を区別する。Dark は背景が暗いので、1番目を最も明るくして明暗を反転している。

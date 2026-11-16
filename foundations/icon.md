@@ -17,7 +17,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 
 | 部品 | 対象 | 対象外 |
 |---|---|---|
-| Toggle | Default・Outline の全状態(Disabled を除く) | **Toggle Group** の中の Toggle は基本色のまま |
+| Toggle | Default・Outline の全状態(Disabled を除く) | **Toggle Group** の中の Toggle は基本色のまま。**`Pressed` は塗り(`base/accent`)の上なので、文字と同じ `base/accent-foreground`**(2026-11-16) |
 | Button | Outline・Ghost・Link のアイコン(Disabled を除く) | Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタンは下の別ルール** |
 | Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`)。**アイコンとラベルの両方**を `base/primary` にする(2026-11-10) | 選択していないタブは基本色 |
 | `GYYM/SearchInput` | 先頭の検索アイコン | クリア(×)とチップの ⊗ は基本色 |
@@ -46,6 +46,15 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
   - スクロール時のヘッダー(`GYYM/AppBar`)の戻るは対象外(部品のまま)。
   - `GYYM/FacilityCard`・`GYYM/ShopCard` の中にはこの Button が入っているので、カードを置くときは中の Button のアイコンを差し替えて OFF / ON を切り替える。
   - 理由: HTML モックから取り込んだ F1 で、ハートのアイコンを直接置き、旧デザインのピンクが残っていた。形・大きさ(32px の白い丸)・色を TOP とそろえるため。
+
+### Alert のアイコン(2026-11-16)
+
+- Alert のアイコンは、背景の上の**タイトルの色**に合わせる(案内 = info/800、注意 = warning/800、エラー = `base/destructive`。ダークモードは各色の 300)。「塗りの上のアイコンは、その背景の上の文字色に合わせる」の当てはめ。
+
+### クリアボタン(×)(2026-11-16)
+
+- 入力した内容や選んだものを消す × のボタン(Button `Ghost`・`icon-lg` の `cancel-01`。例: E4 の第 1・第 2 希望)は、Button Ghost の例外(primary)にせず、**基本色の `base/muted-foreground`** にする(ユーザーの判断)。
+- 「画面で部品のアイコンの色を上書きしない」の例外として、上書きしてよい。
 
 ### 評価の星(2026-11-13)
 
