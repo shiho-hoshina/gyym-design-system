@@ -24,6 +24,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | `GYYM/ActivityShortcut`(検索カードのアクティビティ) | アイコン(`State=Default`・`Selected` とも)(2026-11-13) | — |
 | ポイント購入プランの特典の一覧(I11) | 特典の行の先頭のチェック(`tick-02`)(2026-11-13) | — |
 | キットの `Empty`(空状態) | `Empty Header` に入れるアイコン(2026-10-30) | — |
+| 詳細画面の写真がないときの「画像なし」(`image-not-found-01`、48px) | Primary/50 の背景の上(2026-11-16、[reservation.md](../patterns/reservation.md) 7 章) | — |
 
 ### お気に入りのハート(2026-10-30、部品は 2026-11-13 に変更)
 
@@ -37,6 +38,12 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 - Button Outline の中にあるが、Button の例外(primary)にはしない。OFF と ON の差をはっきりさせるため。
 - **MUST**: カードや一覧の行・写真の上に置くお気に入りは、**どの画面でも上の Button(Outline・icon-sm)で置く**(TOP の施設カード、検索結果の店舗カード、お気に入り一覧 F1、施設詳細 D5 など)。ハートのアイコンを Button の外に直接置かない。色は上の表の 2 つだけにする(2026-11-10、2026-11-13 更新)。
   - OFF の `base/muted-foreground` は、「画面で部品のアイコンの色を上書きしない」の**例外**として、上書きしてよい(2026-11-13)。
+
+### 詳細画面の写真の上の戻るボタン(2026-11-16)
+
+- D5・D6 の写真の上の戻るボタン(Button `Outline`・`icon-sm` の白い丸)の `arrow-left-02` は、Button Outline の例外(primary)にせず、**基本色の `base/muted-foreground`** にする(ユーザーの判断)。隣のお気に入り(OFF)と色をそろえ、写真の上で白い丸のボタンが 2 つ同じ調子に見えるようにするため。
+  - お気に入りの OFF と同じく、「画面で部品のアイコンの色を上書きしない」の例外として上書きしてよい。
+  - スクロール時のヘッダー(`GYYM/AppBar`)の戻るは対象外(部品のまま)。
   - `GYYM/FacilityCard`・`GYYM/ShopCard` の中にはこの Button が入っているので、カードを置くときは中の Button のアイコンを差し替えて OFF / ON を切り替える。
   - 理由: HTML モックから取り込んだ F1 で、ハートのアイコンを直接置き、旧デザインのピンクが残っていた。形・大きさ(32px の白い丸)・色を TOP とそろえるため。
 
@@ -107,6 +114,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | レビューを書く | `message-edit-01` | Claude の判断で選んだ |
 | 評価の星 | `star` | 線と塗りの両方を色にする(塗りの星にする) |
 | お気に入り | `favourite`(OFF)/ `GYYM/Icon/favourite-filled`(ON) | 画面には Button(Outline・icon-sm)の中に入れて置く(1 章) |
+| 画像なし(写真がないとき) | `image-not-found-01` | 詳細画面の写真の枠。48px・`base/primary` |
 | 共有 | `share-08` | |
 | その他のメニュー(縦の三点) | `more-vertical` | |
 | 情報・補足 | `information-circle` | |

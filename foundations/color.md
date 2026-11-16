@@ -17,6 +17,7 @@
 | grey | 0, 50–900 | 0 = `#FFFFFF` … 900 = `#0F1413` | 中立色(緑みのグレー) |
 | brand/primary-dark | - | `#022B2B` | Vega 版でのヘッダー・リンク。Luma 版のヘッダー(primary/400)・リンク(primary/500)には使わない |
 | overlay/badge-dark | - | `#0F1413BD` | 写真の上に載せる濃い半透明バッジ(grey/900 の74%) |
+| overlay/status-bar | - | `#0F141366` | 詳細画面の写真の上のステータスバーの帯(grey/900 の40%)。2026-11-16 |
 | brand/logo-on-dark | - | `#00F8C6` | 黒背景のときのロゴ専用(ガイドライン定義色)。ロゴ以外に使わない |
 
 - 数値が大きいほど濃い。50 が最も薄い。
@@ -79,7 +80,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 1. **MUST: 色は Luma ライブラリで定義された変数だけを使う。** 値の直書き(変数につながっていない色)はしない(2026-11-11 [判断](../decisions/2026-11-11-design-system-colors-only.md))。
    - 対象は塗り・線・文字(一部の文字だけ色を変える場合も含む)・影の色のすべて。
    - **グラデーションは使わない。** 変数につなげられないため、単色の変数にする。
-     - 例外: 写真の上の暗幕(施設詳細の写真の上端・下端)だけは黒のグラデーションを使う。色止まりを `overlay/badge-dark` と `tailwind colors/base/transparent` につなぎ、濃さは塗りの不透明度で調整する(2026-11-13 [判断](../decisions/2026-11-13-detail-hero-and-scroll-header.md))。
+     - 例外: 写真の上の暗幕(施設詳細の写真の下端、カルーセルのバーの下)だけは黒のグラデーションを使う。上端は 2026-11-16 にグラデーションをやめ、ステータスバーの高さの帯(`GYYM/StatusBar` の `Overlay`)にした。色止まりを `overlay/badge-dark` と `tailwind colors/base/transparent` につなぎ、濃さは塗りの不透明度で調整する(2026-11-13 [判断](../decisions/2026-11-13-detail-hero-and-scroll-header.md))。
    - **影はライブラリのエフェクトスタイル(`shadow/sm`、`shadow/md` など)を使う。** スタイルに合わないときも、影の色は `shadow/*/color` などの変数につなぐ。
    - 半透明の色は、変数自体にアルファを持つもの(`alpha/*`、`overlay/badge-dark` など)を使う。暗くする幕のように変数がないものは、黒(`tailwind colors/base/black`)につないで、塗りの不透明度で調整する。
    - 使いたい色がライブラリにないときは、画面で作らない。ライブラリに変数を足して公開してから使う([判断の記録](../decisions/)も残す)。

@@ -49,7 +49,7 @@
   - 画面をスクロールして、ヘッダーが白背景(`GYYM/AppBar` の `Scroll=Scrolled`)に切り替わったときだけ、ステータスバーも `Background=Default`(白背景・濃い文字)に切り替える。
   - Figma の画面は、スクロール前の状態(Brand)で描く。
   - 以前は、ナビゲーションバーのない画面(マイページ H1、購入完了 I6 など)を白にしていた。
-  - **例外: 施設詳細(D5)・プログラム詳細(D6)のスクロール前**は、写真をステータスバーの裏まで広げ、ステータスバーは `GYYM/StatusBar` の `Background=Overlay`(透明・表示要素は白)にする(写真の上端に黒の薄いグラデーション)。スクロールしたら `GYYM/AppBar`(Sub・Scrolled、タイトルは施設名 / プログラム名)+ `Background=Default` にし、画面内タブをヘッダーの直下に固定する(2026-11-13 [判断](../decisions/2026-11-13-detail-hero-and-scroll-header.md))。
+  - **例外: 施設詳細(D5)・プログラム詳細(D6)のスクロール前**は、写真をステータスバーの裏まで広げ、ステータスバーは `GYYM/StatusBar` の `Background=Overlay`(写真の上に、ステータスバーの高さ 44px だけ濃い半透明の帯を敷き、表示要素は白)にする。2026-11-16 に、写真の上端のグラデーションをやめて、この帯に変えた([判断](../decisions/2026-11-16-detail-hero-photo.md))。スクロールしたら `GYYM/AppBar`(Sub・Scrolled、タイトルは施設名 / プログラム名)+ `Background=Default` にし、画面内タブをヘッダーの直下に固定する(2026-11-13 [判断](../decisions/2026-11-13-detail-hero-and-scroll-header.md))。
 - **MUST: 施設名・プログラム名は、省略せず全文を出す**(どの画面でも初期のルール。2026-11-13 [判断](../decisions/2026-11-13-detail-hero-and-scroll-header.md))。「…」で切らない。本文の見出し(D5 の施設名、D6 のプログラム名など)は必要なだけ折り返す。例外は下のヘッダーで 10px でも収まらないときだけ。
 - **MUST: ヘッダー(`GYYM/AppBar` の Sub)の高さは 57px で固定し、タイトルが長いときは文字を小さくして収める**。上から順に試し、最初に収まった段階で出す。
   1. **16px**(`text-base/leading-normal/bold`、行の高さ 24px)で **1 行**に収まる → 16px・1 行(標準)
