@@ -10,6 +10,8 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-11-17 | [予約一覧(E7)のバッジをステータス名にし、ステータスのグループで色を決める](2026-11-17-reservation-status-badge.md) |
+| 2026-11-17 | [予約(E)の画面を部品・余白・文字スタイルにつなぎ直す(Separator を出す基準、項目名と値の行は Item xs、画面の下端の余白 32px)](2026-11-17-reservation-item-rows.md) |
 | 2026-11-16 | [スケジュールの日付の切り替えを Button から Toggle Group にする](2026-11-16-date-toggle-group.md) |
 | 2026-11-16 | [Item・Card・Field の使い分けとスタイルをそろえる(角丸 + 枠線の「触れるサイン」はやめる)](2026-11-16-item-card-field.md) |
 | 2026-11-16 | [タップ領域は Android も 44dp で iOS とそろえる](2026-11-16-tap-area-android.md) |

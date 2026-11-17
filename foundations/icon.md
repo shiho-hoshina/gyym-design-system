@@ -23,7 +23,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | `GYYM/SearchInput` | 先頭の検索アイコン | クリア(×)とチップの ⊗ は基本色 |
 | `GYYM/ActivityShortcut`(検索カードのアクティビティ) | アイコン(`State=Default`・`Selected` とも)(2026-11-13) | — |
 | ポイント購入プランの特典の一覧(I11) | 特典の行の先頭のチェック(`tick-02`)(2026-11-13) | — |
-| キットの `Empty`(空状態) | `Empty Header` に入れるアイコン(2026-10-30) | — |
+| キットの `Empty`(空状態・結果の見出し) | `Empty Header` に入れるアイコン(2026-10-30)。**2026-11-17 から `base/accent-foreground`**: `Empty / Media` の薄い緑の背景の上なので、Toggle の `Pressed` と同じく背景の上の文字色に合わせる(ユーザーがライブラリで変更・公開)。アイコンを差し替えるとこの色が外れるので、差し替えたあとに付け直す | — |
 | 詳細画面の写真がないときの「画像なし」(`image-not-found-01`、48px) | Primary/50 の背景の上(2026-11-16、[reservation.md](../patterns/reservation.md) 7 章) | — |
 
 ### お気に入りのハート(2026-10-30、部品は 2026-11-13 に変更)

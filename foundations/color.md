@@ -50,7 +50,7 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 
 ### Alert の色(2026-11-16)
 
-- 変数: `custom/info-50 dark:card`(背景)、`custom/info-200 dark:info-900`(枠線)、`custom/info-800 dark:info-300`(タイトル・アイコン)、`custom/info-700 dark:info-200`(説明)。注意は `custom/amber\50 dark:card`・`custom/amber\200 dark:amber\900`・`custom/amber\800 dark:amber\300`・`custom/amber\700 dark:amber\200`(`amber` の名前だが中身は warning のパレット)。エラーは `custom/error-50 dark:card`・`custom/error-200 dark:error-800`。
+- 変数: `custom/info-50 dark:card`(背景)、`custom/info-200 dark:info-900`(枠線)、`custom/info-600 dark:info-300`(タイトル・説明・アイコン)。注意は `custom/amber\50 dark:card`・`custom/amber\200 dark:amber\900`・`custom/amber\600 dark:amber\300`(タイトル・説明・アイコン)(`amber` の名前だが中身は warning のパレット)。文字とアイコンは 2026-11-17 に 700 から 600 に変えた(ユーザーの判断。Badge の `Info`・`Warning` も同じ変数)。エラーは `custom/error-50 dark:card`・`custom/error-200 dark:error-800`。
 - ダークモードの背景は、色の面にせず `card` にして、枠線と文字だけに色を付ける。info/900・warning/900 の面は重く見えたため(ユーザーの依頼で Claude が決めた)。
 - タイトル・アイコンを説明より 1 段濃い色(Light は 800、Dark は 300)にし、色味(青・オレンジ)が一目で分かるようにする(2026-11-16 の見直し。ユーザーの依頼で Claude が決めた)。
   - はじめは Light のタイトルを 900(info/900 は紺に近く、青の「案内」らしさが弱い)、Dark のタイトルを 50(ほぼ白で色がない)にしていた。
@@ -104,7 +104,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 5. 削除・キャンセルなど取り消せない操作(destructive)は **error 系だけ**で表す。独自の赤を作らない。
 6. 補足の文字は muted-foreground に揃える。灰色の文字を場面ごとに作らない。
 7. ~~ステータスバー・アプリ上部のブランドバーの色は `brand/primary-dark`(`#022B2B`)。~~ → Luma 版では、スクロール前はブランド色(primary/400)、スクロール後は白、ダークでは黒(2026-10-18 [判断](../decisions/2026-10-18-luma-color-and-component-updates.md))。
-8. アイコンの色は `base/muted-foreground` が基本。Toggle・Button・Tab bar の選択中・`GYYM/SearchInput`・キットの `Empty` だけ `primary/400`(変数は `base/primary`。[icon.md](icon.md)、2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。
+8. アイコンの色は `base/muted-foreground` が基本。Toggle・Button・Tab bar の選択中・`GYYM/SearchInput` だけ `primary/400`(変数は `base/primary`。[icon.md](icon.md)、2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。キットの `Empty` のアイコンは、2026-11-17 から `Empty / Media` の背景の上の文字色 `base/accent-foreground`。
 9. ライト／ダークで値が変わる変数を新しく作るときは `custom/<ライト> dark:<ダーク>` の名前にし、コード用の設定を付ける([判断](../decisions/2026-10-18-variable-naming-and-code-syntax.md))。
 10. **画面の背景は白(`base/background`)にする**(2026-11-11 [判断](../decisions/2026-11-11-screen-patterns-and-background.md))。画面のフレームと、本文を包む全幅の枠の両方。灰色(`grey/50` など)の背景の上に白い区画を並べる作りにはしない。区切りが必要なときは余白・`Separator`・カードの枠線で表す。
    - 例外: ブランド色を背景にする TOP(C1 / C2)の上部(原則 7)。
