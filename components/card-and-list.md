@@ -58,8 +58,8 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
   - リストを入れる枠の左右の余白は 0。下線も画面の左端から右端まで引く。
   - Item は `Size=default`(上下 14px・左右 16px の余白)。中身は Item の余白で画面の左右 16px にそろう。
   - タブの下の中身の枠(`Content`)の上の余白は 12px。
-  - 適用: D5(プログラム)、D5-5(基本情報)、D6-3〜D6-5(持ち物・設備・注意事項)、E4・E5(希望日時)、E7-1・E7-2(予約一覧)、H1(マイページのメニュー)、H2(プロフィール表示。縦並びなので Separator あり)。2026-11-17 [判断](../decisions/2026-11-17-mypage-components.md)。
-  - スイッチが主役の設定の行(H5 メール配信設定)も、同じく画面幅いっぱい・行の間に Separator。行はキットの `Switch`(`Control Placement=End`、ラベル + 説明)を上下 14px・左右 16px の枠に入れる。
+  - 適用: D5(プログラム)、D5-5(基本情報)、D6-3〜D6-5(持ち物・設備・注意事項)、E4・E5(希望日時)、E7-1・E7-2(予約一覧)、H1(マイページのメニュー)、H2(プロフィール表示。縦並びなので Separator あり)。2026-11-17 [判断](../decisions/2026-11-17-mypage-components.md)。N1(設定トップ。グループの見出しは `GYYM/SectionHeader`、退会・ログアウトの行も赤くしない)。2026-11-18 [判断](../decisions/2026-11-18-settings-components.md)。
+  - スイッチが主役の設定の行(H5 メール配信設定、N5 Push 通知設定)も、同じく画面幅いっぱい・行の間に Separator。行はキットの `Switch`(`Control Placement=End`、ラベル + 説明)を上下 14px・左右 16px の枠に入れる。
 
 #### Separator を出すかどうかの基準(2026-11-17、ユーザーの判断。[判断](../decisions/2026-11-17-reservation-item-rows.md))
 

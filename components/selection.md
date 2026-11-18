@@ -17,3 +17,9 @@
 
 - Luma 版(現行): `GYYM/NestedCheckbox`・`GYYM/NestedCheckbox/Parent`・`GYYM/NestedCheckbox/Child`。shadcn では Collapsible + Checkbox で組む(Accordion は使わない)。詳細は [2026-10-21 の判断](../decisions/2026-10-21-nested-checkbox-collapsible.md)
 - Vega 版: `GYYM/ActivityGroupRow`(開閉 × 選択状態)、`GYYM/ActivityOptionRow`、`GYYM/ActivityThumb`([`../figma/library.md`](../figma/library.md))
+
+## チェックボックスを縦に並べる選択肢(2026-11-18)
+
+- **MUST**: 1 行ずつ選ぶチェックボックスは、行の高さを 44px 以上にする(タップ領域。[accessibility.md](../foundations/accessibility.md))。Figma ではキットの `Checkbox`(`Type=Default`・`Control Placement=Start`)を枠で包み、上下の余白を `spacing/3-5`(14px)、行の間を 0 にする。
+- 問いの見出しは `Field / Legend`(`Variant=Legend`)、補足は Legend の説明(`Show Description`)に入れて見出しの近くに置く。同じ画面のほかの問い(コメント欄など)も Legend にそろえる。
+- 適用: N3 退会理由([判断](../decisions/2026-11-18-settings-components.md))。
