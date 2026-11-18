@@ -10,6 +10,8 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-11-18 | [ポイント・決済(I)の画面を部品・余白・文字スタイルにつなぎ直す(ヒーローを 1 つの形に、内訳は Item default、GYYM/CardBrand、I3 を 2 枚に)](2026-11-18-points-payment-components.md) |
+| 2026-11-17 | [マイページ(H)の画面を部品・余白・文字スタイルにつなぎ直す(ヘッダーは AppBar、ベルは外す、保存は下の帯、設定の行は Switch)](2026-11-17-mypage-components.md) |
 | 2026-11-17 | [予約一覧(E7)のバッジをステータス名にし、ステータスのグループで色を決める](2026-11-17-reservation-status-badge.md) |
 | 2026-11-17 | [予約(E)の画面を部品・余白・文字スタイルにつなぎ直す(Separator を出す基準、項目名と値の行は Item xs、画面の下端の余白 32px)](2026-11-17-reservation-item-rows.md) |
 | 2026-11-16 | [スケジュールの日付の切り替えを Button から Toggle Group にする](2026-11-16-date-toggle-group.md) |

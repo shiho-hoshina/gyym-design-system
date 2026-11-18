@@ -33,7 +33,8 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
   - リストを入れる枠の左右の余白は 0。下線も画面の左端から右端まで引く。
   - Item は `Size=default`(上下 14px・左右 16px の余白)。中身は Item の余白で画面の左右 16px にそろう。
   - タブの下の中身の枠(`Content`)の上の余白は 12px。
-  - 適用: D5(プログラム)、D5-5(基本情報)、D6-3〜D6-5(持ち物・設備・注意事項)、E4・E5(希望日時)、E7-1・E7-2(予約一覧)。
+  - 適用: D5(プログラム)、D5-5(基本情報)、D6-3〜D6-5(持ち物・設備・注意事項)、E4・E5(希望日時)、E7-1・E7-2(予約一覧)、H1(マイページのメニュー)、H2(プロフィール表示。縦並びなので Separator あり)。2026-11-17 [判断](../decisions/2026-11-17-mypage-components.md)。
+  - スイッチが主役の設定の行(H5 メール配信設定)も、同じく画面幅いっぱい・行の間に Separator。行はキットの `Switch`(`Control Placement=End`、ラベル + 説明)を上下 14px・左右 16px の枠に入れる。
 
 #### Separator を出すかどうかの基準(2026-11-17、ユーザーの判断。[判断](../decisions/2026-11-17-reservation-item-rows.md))
 
@@ -84,10 +85,12 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 | 注意(背景 `custom/amber\50`) | Alert | E5-3、I1、I1'、I1''、I13、I15。E1-1・E1-3・E1-4 のキャンセル期限は、案内なので 2026-11-17 に `Default` へ変えた(ユーザーの判断) |
 | 選択中(枠線 `base/primary`) | Field の選べるカード | I3(ポイント数 4 つ、支払いカード)、I13・I14(支払いカード) |
 | 選択中(枠線 `base/primary` 2px) | **Item**(`Default`・`default`、画面幅いっぱい、行の間に Separator。× のクリアボタンは `muted-foreground`。2026-11-17 に `sm` から `default` へ) | E4(第 1・第 2 希望) |
-| 選択中(枠線 `base/primary` 2px) | **Item のスタイル**(枠線・背景なし、角丸 0、行の間に Separator) | I8(カード一覧。VISA・MC の 2 行) |
+| 選択中(枠線 `base/primary` 2px) | **Item**(`Default`・`default`、画面幅いっぱい、行の間に Separator。Media に `GYYM/CardBrand`、タイトルに末尾 4 桁、説明に有効期限・名義、タイトルの上に「メイン」の Badge(`Outline`。2026-11-18 に Actions から移した)、Actions に ⋮(Button `Ghost`・`icon-sm`。アイコンの色は部品のまま `base/muted-foreground`)。2026-11-18 にキットの Item に置き換えた) | I8(カード一覧。VISA・MC の 2 行) |
 | 選択中(枠線 `base/primary` 2px) | **Card**(キットの `Card` `Size=sm`。ヘッダー・フッターは使わず、中身を Card Content に入れた。プランを選んで購入に進む、決める操作の塊) | I11(購入プラン ×3) |
 | 状態の枠(`Success/500`) | **Item**(`Default`・`default`(2026-11-17 に `sm` から変更、画面幅いっぱい)。写真は Media、文字は ItemContent、⋯ メニューは Actions。行の間に Separator。一覧から詳細へ進むだけで、確定は詳細の画面で行うため) | E7-1(承認済み・要確定と、同じ一覧の予約 7 行すべて) |
-| 状態の枠(`custom/amber\200`) | **Item**(`Default`・`sm`。ポイント数がタイトル、有効期限が説明、バッジは Actions。行の間に Separator。読むだけの内訳のため) | I1'・I1''(期限間近の 500pt と、同じ内訳の行すべて) |
+| 状態の枠(`custom/amber\200`) | **Item**(`Default`・`default`、画面幅いっぱい(2026-11-18 に `sm` から変更。0-3 にそろえた)。出どころがタイトル(`text-sm/leading-normal/normal`)、有効期限が説明、ポイント数が Actions(`text-sm/leading-normal/bold`)。I2 の履歴の行と同じ並び。バッジは使わず、期限が近い行だけポイント数の下に赤い文字の「期限間近」(2026-11-18 変更)。行の間に Separator。読むだけの内訳のため) | I1・I1'・I1''(期限間近の 500pt と、同じ内訳の行すべて。I1 の手作りのカード 3 枚も同じ Item にした) |
+
+- **ポイント内訳の Separator**(2026-11-18、ユーザーが推奨案で決定): 内訳の行は「1 つの残高の項目」にも見えるが、**ロットごとに有効期限が別で、1 行 = 1 件(購入・付与の 1 回分)**なので、行の間に Separator を出す。ポイント数の下に有効期限が縦に並ぶ形でもあり、0-3 の例外(1 項目ごとにボリュームがある)にも当たる。0-3 の表の「ポイントの内訳」(出さない例)は、E1 の予約確定画面の「ポイント利用」(利用・残高を左右に並べる行)のこと。
 
 - 「ふつうの枠線」(E4 以外で残っているもの)は、今は同じ画面の素のカードに合わせた `base/border` 1px。部品を Card に差し替えるときに 0-4 のスタイルになる。
 - キットの Card の影は、すでに `shadow/sm`(2026-11-16 に確認)。

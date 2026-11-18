@@ -18,7 +18,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | 部品 | 対象 | 対象外 |
 |---|---|---|
 | Toggle | Default・Outline の全状態(Disabled を除く) | **Toggle Group** の中の Toggle は基本色のまま。**`Pressed` は塗り(`base/accent`)の上なので、文字と同じ `base/accent-foreground`**(2026-11-16) |
-| Button | Outline・Ghost・Link のアイコン(Disabled を除く) | Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタンは下の別ルール** |
+| Button | `Link` のアイコン。`Outline`・`Ghost` のアイコンだけのサイズの `Hover` | `Outline`・`Ghost` の `Default`・`Disabled` は primary にしない(下の「Button のアイコンの色」)。Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタンは下の別ルール** |
 | Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`)。**アイコンとラベルの両方**を `base/primary` にする(2026-11-10) | 選択していないタブは基本色 |
 | `GYYM/SearchInput` | 先頭の検索アイコン | クリア(×)とチップの ⊗ は基本色 |
 | `GYYM/ActivityShortcut`(検索カードのアクティビティ) | アイコン(`State=Default`・`Selected` とも)(2026-11-13) | — |
@@ -26,24 +26,48 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | キットの `Empty`(空状態・結果の見出し) | `Empty Header` に入れるアイコン(2026-10-30)。**2026-11-17 から `base/accent-foreground`**: `Empty / Media` の薄い緑の背景の上なので、Toggle の `Pressed` と同じく背景の上の文字色に合わせる(ユーザーがライブラリで変更・公開)。アイコンを差し替えるとこの色が外れるので、差し替えたあとに付け直す | — |
 | 詳細画面の写真がないときの「画像なし」(`image-not-found-01`、48px) | Primary/50 の背景の上(2026-11-16、[reservation.md](../patterns/reservation.md) 7 章) | — |
 
+### キットの部品の初期の色(2026-11-17、ユーザーの判断)
+
+- キットの部品の中のアイコンも、初期の色を上のルールに合わせる(画面で上書きせずに済むようにするため)。
+- 2026-11-17 に、ライブラリで画面に使う部品(Alert・Avatar・Badge・Button・Card・Checkbox・Empty・Field・Input・Input Group・Item・Radio Group・Select・Switch・Tabs・Textarea・Toggle・Toggle Group)を点検した。塗りのない場所で `base/foreground` だったのは `Item / Media` の `Icon (Simple)` と `Item / Actions` の `Type=Icon` の 2 つだけで、`base/muted-foreground` に変えた。
+- 塗りの上のアイコンはそのまま(`Item / Media` の `Icon`(`base/muted` の上)、`Select / Menu`(`base/popover` の上)は `base/foreground`)。
+- Figma で部品の中のアイコンを替えるときは、`IconPlaceholder` のアイコン差し替えのプロパティ(`HugeIcon` など)で替える。アイコンの部品を直接差し替えると、部品が決めた色が引き継がれず、アイコンの部品の元の色(`base/foreground`)になる(H1 で起きた)。
+
+### Button のアイコンの色(2026-11-18、ユーザーがライブラリで変更・公開)
+
+ライブラリの Button の初期の色。画面ではこの色のまま使い、上書きしない(お気に入り ON を除く)。
+
+| Variant | 文字付き(`default`・`sm`・`xs`・`lg`) | アイコンだけ(`icon`・`icon-sm`・`icon-xs`・`icon-lg`) |
+|---|---|---|
+| `Default` | `base/primary-foreground` | `base/primary-foreground` |
+| `Secondary` | `base/secondary-foreground` | `base/secondary-foreground` |
+| `Destructive` | `base/destructive` | `base/destructive` |
+| `Outline` | `base/foreground`(文字と同じ色)。`Hover` は `default` が `base/primary`、ほかは `base/accent-foreground` | `base/muted-foreground`。`Hover` は `base/primary` |
+| `Ghost` | `base/foreground`(文字と同じ色)。`Hover` は `base/accent-foreground` | `base/muted-foreground`。`Hover` は `base/primary` |
+| `Link` | `base/primary` | — |
+
+- 塗りのある Button のアイコンだけのサイズの `Disabled` は `custom/grey-400 dark:grey-500`。
+- 以前のルール(Ghost・Link と、文字付きの Outline のアイコンは primary)はやめた。文字付きの Outline・Ghost は、アイコンを文字と同じ色にして 1 つのまとまりに見せる。アイコンだけの Outline・Ghost は、ほかのアイコンと同じ基本色にする。
+- 例: I4 の「カードを追加」(Outline・`default`)は `base/foreground`、I8 の ⋮(Ghost・`icon-sm`)は `base/muted-foreground`。
+
 ### お気に入りのハート(2026-10-30、部品は 2026-11-13 に変更)
 
 お気に入りボタンは、キットの **Button(`Variant=Outline`・`Size=icon-sm`、32px の白い丸)** の中のアイコンを差し替えて作る。GYYM 独自のボタン部品は作らない(2026-11-13 に `GYYM/FavoriteButton` を廃止。[判断](../decisions/2026-11-13-favorite-button-to-kit-button.md))。
 
 | 状態 | Button の中のアイコン | 色 |
 |---|---|---|
-| OFF | 線のハート(HugeIcons `favourite`) | `base/muted-foreground`(Button Outline の初期の primary から上書きする) |
+| OFF | 線のハート(HugeIcons `favourite`) | `base/muted-foreground`(2026-11-18 から Button Outline・icon-sm の初期の色なので、上書きはいらない) |
 | ON | 塗りのハート(`GYYM/Icon/favourite-filled`、GYYM で作ったもの) | `base/primary`(線も塗りも) |
 
 - Button Outline の中にあるが、Button の例外(primary)にはしない。OFF と ON の差をはっきりさせるため。
 - **MUST**: カードや一覧の行・写真の上に置くお気に入りは、**どの画面でも上の Button(Outline・icon-sm)で置く**(TOP の施設カード、検索結果の店舗カード、お気に入り一覧 F1、施設詳細 D5 など)。ハートのアイコンを Button の外に直接置かない。色は上の表の 2 つだけにする(2026-11-10、2026-11-13 更新)。
-  - OFF の `base/muted-foreground` は、「画面で部品のアイコンの色を上書きしない」の**例外**として、上書きしてよい(2026-11-13)。
+  - OFF の `base/muted-foreground` は、以前は「画面で部品のアイコンの色を上書きしない」の例外として上書きしていた(2026-11-13)。2026-11-18 から部品の初期の色になったので、上書きはいらない。ON の `base/primary` は上書きする。
 
 ### 詳細画面の写真の上の戻るボタン(2026-11-16)
 
 - D5・D6 の写真の上の戻るボタン(Button `Outline`・`icon-sm` の白い丸)の `arrow-left-02` は、Button Outline の例外(primary)にせず、**基本色の `base/muted-foreground`** にする(ユーザーの判断)。隣のお気に入り(OFF)と色をそろえ、写真の上で白い丸のボタンが 2 つ同じ調子に見えるようにするため。
-  - お気に入りの OFF と同じく、「画面で部品のアイコンの色を上書きしない」の例外として上書きしてよい。
-  - スクロール時のヘッダー(`GYYM/AppBar`)の戻るは対象外(部品のまま)。
+  - 2026-11-18 から Button Outline・icon-sm の初期の色が `base/muted-foreground` になったので、画面での上書きはいらない(部品のまま)。
+  - スクロール時のヘッダー(`GYYM/AppBar` の `Type=Sub`・`Scroll=Scrolled`)の戻る(Button `Ghost`・`icon-lg`)も `base/muted-foreground`(2026-11-18 から Ghost のアイコンだけのサイズの初期の色)。
   - `GYYM/FacilityCard`・`GYYM/ShopCard` の中にはこの Button が入っているので、カードを置くときは中の Button のアイコンを差し替えて OFF / ON を切り替える。
   - 理由: HTML モックから取り込んだ F1 で、ハートのアイコンを直接置き、旧デザインのピンクが残っていた。形・大きさ(32px の白い丸)・色を TOP とそろえるため。
 
@@ -54,7 +78,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 ### クリアボタン(×)(2026-11-16)
 
 - 入力した内容や選んだものを消す × のボタン(Button `Ghost`・`icon-lg` の `cancel-01`。例: E4 の第 1・第 2 希望)は、Button Ghost の例外(primary)にせず、**基本色の `base/muted-foreground`** にする(ユーザーの判断)。
-- 「画面で部品のアイコンの色を上書きしない」の例外として、上書きしてよい。
+- 2026-11-18 から Button Ghost のアイコンだけのサイズの初期の色が `base/muted-foreground` になったので、上書きはいらない(部品のまま)。
 
 ### 評価の星(2026-11-13)
 
