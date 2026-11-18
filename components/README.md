@@ -11,7 +11,7 @@
 | ファイル | 内容 | 状態 |
 |---|---|---|
 | [button.md](button.md) | ボタンの種類と使い分け | 初稿(モックで運用済み) |
-| [card-and-list.md](card-and-list.md) | Item・Card・Field の使い分けとスタイル、区切り線 | 2026-11-16 に使い分けとスタイルを決めた |
+| [card-and-list.md](card-and-list.md) | Item・Card・Field の使い分けとスタイル、区切り線。**部品に迷ったら 0-1 の「2 つの問い」**(押すと何が起きるか → 部品、情報の多さ → 中の組み方) | 2026-11-16 に使い分けとスタイルを決めた。2026-11-18 に 2 つの問いを足した |
 | [badge-and-chip.md](badge-and-chip.md) | バッジ、チップ | 初稿(モックで運用済み) |
 | [selection.md](selection.md) | 分類と配下を選ぶチェックボックス | 初稿(D4'' で決定) |
 

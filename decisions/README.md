@@ -10,6 +10,7 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-11-18 | [部品は「押すと何が起きるか」で選び、情報の多さは部品の中で受け止める(I11 のプランを GYYM/PlanChoice に)](2026-11-18-choose-component-by-interaction.md) |
 | 2026-11-18 | [ポイント・決済(I)の画面を部品・余白・文字スタイルにつなぎ直す(ヒーローを 1 つの形に、内訳は Item default、GYYM/CardBrand、I3 を 2 枚に)](2026-11-18-points-payment-components.md) |
 | 2026-11-17 | [マイページ(H)の画面を部品・余白・文字スタイルにつなぎ直す(ヘッダーは AppBar、ベルは外す、保存は下の帯、設定の行は Switch)](2026-11-17-mypage-components.md) |
 | 2026-11-17 | [予約一覧(E7)のバッジをステータス名にし、ステータスのグループで色を決める](2026-11-17-reservation-status-badge.md) |
