@@ -116,7 +116,7 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 | 以前の見た目 | 変えた先 | 画面 |
 |---|---|---|
 | 案内(背景 `base/accent` + 枠線 `Primary/100`) | Alert | A1'、J1、J4、M5。I3 ×2・I4 は 2026-11-18 に外した(上の MUST)。I14 は同日に I13 と同じ自動決済の注意(`Warning`)に差し替えた |
-| 注意(背景 `custom/amber\50`) | Alert | E5-3、I1、I1'、I1''、I13(I14 も同じ)。I15 は 2026-11-18 に `Empty` の説明へ移した。E1-1・E1-3・E1-4 のキャンセル期限は、案内なので 2026-11-17 に `Default` へ変えた(ユーザーの判断) |
+| 注意(背景 `custom/amber\50`) | Alert | E5-3、I1、I1'、I1''。I15 は 2026-11-18 に `Empty` の説明へ、I13・I14 の自動決済は同日に項目の行と説明文へ移した(Alert の役割: 必要なときだけ出す)。E1-1・E1-3・E1-4 のキャンセル期限は、案内なので 2026-11-17 に `Default` へ変えた(ユーザーの判断) |
 | 選択中(枠線 `base/primary`) | Field の選べるカード | I3(ポイント数 4 つ、支払いカード)、I13・I14(支払いカード) |
 | 選択中(枠線 `base/primary` 2px) | **Item**(`Default`・`default`、画面幅いっぱい、行の間に Separator。× のクリアボタンは `muted-foreground`。2026-11-17 に `sm` から `default` へ) | E4(第 1・第 2 希望) |
 | 選択中(枠線 `base/primary` 2px) | **Item**(`Default`・`default`、画面幅いっぱい、行の間に Separator。Media に `GYYM/CardBrand`、タイトルに末尾 4 桁、説明に有効期限・名義、タイトルの上に「メイン」の Badge(`Outline`。2026-11-18 に Actions から移した)、Actions に ⋮(Button `Ghost`・`icon-sm`。アイコンの色は部品のまま `base/muted-foreground`)。2026-11-18 にキットの Item に置き換えた) | I8(カード一覧。VISA・MC の 2 行) |
