@@ -16,6 +16,7 @@
 | **ウェルネス**のアクティビティ | `Wellness` | `custom/secondary-100 dark:input\50`(Secondary/100) | `custom/secondary-700 dark:foreground`(Secondary/700) | サウナ、ストレッチ |
 | **アクティビティ以外**の属性 | `Outline` | `base/background` + 枠線 `base/border` | 文字 `custom/grey-600 dark:grey-300`(grey/600)、アイコン `base/muted-foreground` | レベル、時間(80 分)、女性専用 |
 
+- **MUST: アクティビティのバッジ(`Fitness`・`Wellness`、分類が決まっていないアクティビティの `Outline`)は名前だけにし、アイコンを出さない**(`Show Left Icon` / `Show Right Icon` をオフ)。1 行に並べられるバッジの数を増やすため(2026-11-19、ユーザーの判断。店舗カード・プラン・施設詳細・プログラム詳細のすべて)。
 - アイコンの色は、表のとおりライブラリの `Badge` の初期の色で決まっている(画面で上書きしない)。2026-11-18 に、`Fitness`・`Wellness`・`Success`・`Warning`・`Info` のアイコンが複製元の `base/secondary-foreground` のままだったのを、それぞれの文字の色に直した。`Outline` のアイコンも全状態で `base/muted-foreground` にそろえた(ユーザーの指示「トンマナを合わせて」。[判断](../decisions/2026-11-17-mypage-components.md))。
 - **MUST**: フィットネス / ウェルネスの分け方は、検索条件のマスタ(D4 の「フィットネス」「ウェルネス」の一覧)に従う。見た目の印象で決めない(ヨガ・ピラティスはフィットネス、ストレッチはウェルネス)。
 - **MUST**: マスタにないもの・どちらにも入らないもの(「その他」、新しく足されたアクティビティなど)は、分類が決まるまで `Outline` にする。

@@ -93,9 +93,9 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | 状態 | 色 |
 |---|---|
 | 塗った星(評価に入る星) | `base/secondary`(線も塗りも) |
-| 空の星(評価に入らない星) | `base/muted-foreground` |
+| 空の星(評価に入らない星) | **塗りの星**にして、Input と同じ 2 枚の塗り: `base/input` + その上に `alpha/50`(不透明度 50%)。線も同じ。2026-11-19 に線だけの星(`base/muted-foreground`)から変更(ユーザーの判断。入力欄の部品と色をそろえるため) |
 
-- 店舗カードの評価のように、星 1 つを数字の横に添えるだけのものは、このルールではなく基本色(`base/muted-foreground`)のまま([patterns/search-filter.md](../patterns/search-filter.md) の店舗カード)。
+- 店舗カード・お気に入り(F1)・ランキング(L2)の評価のように、**星 1 つを数字の横に添える(目を引くための)星も、塗った星と同じ `base/secondary`(線も塗りも)**にする(2026-11-19、ユーザーの判断。それまでは基本色の `base/muted-foreground` の線だけの星だった)。ライブラリの `GYYM/ShopCard` も直した。
 
 - この表は 2026-10-29 時点の想定。ほかの画面を作る中で増える見込み。増やすときはこの表と[判断の記録](../decisions/2026-10-29-icon-color.md)を更新する。
 - アイコン専用の変数(例: `icon/default`、`icon/accent`)を作るかどうかは未決。今は既存の用途の変数(`base/muted-foreground`、`base/primary`)につなぐ。パレットの変数(`Primary/400` など)には直接つながない。
