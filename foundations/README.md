@@ -5,7 +5,7 @@
 | [color.md](color.md) | パレット、用途(Light/Dark)、コントラスト | 初稿(暫定) |
 | [typography.md](typography.md) | フォント、見出し、文字サイズ | 初稿(暫定)。日本語フォント未定 |
 | [layout.md](layout.md) | スペーシング、ブレークポイント、ページ余白 | 初稿(暫定) |
-| [shape-and-elevation.md](shape-and-elevation.md) | 角丸、影 | 初稿(暫定) |
+| [shape-and-elevation.md](shape-and-elevation.md) | 角丸、影 | 角丸は確定(役割ごとの使い分け 2026-11-20)、影は暫定 |
 | [accessibility.md](accessibility.md) | コントラスト、タップ領域、ラベル | 初稿。確定分はモックで運用済み |
 | [writing.md](writing.md) | ラベルの長さ、文字の種類、フィードバックの文 | 初稿 |
 | [icon.md](icon.md) | アイコンの色(基本は muted-foreground、一部の部品だけ primary/400) | 初稿(暫定)。色のみ |

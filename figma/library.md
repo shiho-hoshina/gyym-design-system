@@ -109,11 +109,11 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 | `GYYM/Drawer` | 検索条件のドロワー。Header / Content / Footer はスロット |
 | `GYYM/ShopCard` | 検索結果一覧の店舗カード。写真 2 枚 + 点のインジケーター + お気に入り(キットの Button Outline icon-sm。2026-11-13 に `GYYM/FavoriteButton` から戻した)/ 店舗名・評価・アクセス / PlanList スロット(`GYYM/PlanItem` を最大 3 件)/ フッター「すべてのプランを見る（総件数）」(`Show Footer`)。仕様は [patterns/search-filter.md](../patterns/search-filter.md) 3-3 |
 | `GYYM/PlanItem`(Type=Schedule / Ticket) | 店舗カードの中のプラン行。写真 100×112px 固定(上段の最小の高さ 112px、バッジ 2 行 + プラン名 2 行のときだけ 138px)+ バッジ・プラン名・時間とポイント。Schedule は時間の枠(最大 5 +「もっと見る」、横スクロール)、Ticket は「残n席」+「入場チケットを購入する」。最後の行は `Show Divider=false`。仕様は 3-4 |
-| `GYYM/SearchCard` | TOP の検索カード。SearchInput(Outline)+ アクティビティのショートカット(`Show Shortcuts`、押すとその場で検索欄にチップを足す)+ 検索ボタン(「この条件で検索する」)。2026-10-29。2026-10-30 に日付の行(`Show Dates`)を削除 |
-| `GYYM/ActivityShortcut`(State=Default / Selected) | 検索カードのアクティビティ(アイコン + ラベル)。Selected は背景 `base/accent`。2026-10-29 |
+| `GYYM/SearchPanel`(旧 `GYYM/SearchCard`) | TOP の検索のまとまり。塗り・枠線・影・余白のない並びの枠で、Card ではないので角丸 0(2026-11-20 に改名・角丸 26 → 0、[判断](../decisions/2026-11-20-radius-by-role.md))。SearchInput(Outline)+ アクティビティのショートカット(`Show Shortcuts`、押すとその場で検索欄にチップを足す)+ 検索ボタン(「この条件で検索する」)。2026-10-29。2026-10-30 に日付の行(`Show Dates`)を削除 |
+| `GYYM/ActivityShortcut`(State=Default / Selected) | 検索カードのアクティビティ(アイコン + ラベル)。Selected は背景 `base/accent`(角丸 18 `rounded-2xl`。2026-11-20 に 8 の直接入力から変更)。2026-10-29 |
 | `GYYM/Icon/favourite-filled` | 塗りのハートのアイコン(16px)。HugeIcons の `favourite` の線を内側まで塗ったもの。色は `base/primary`。2026-10-30。お気に入り ON のとき、キットの Button(Outline・icon-sm)の中のアイコンをこれに差し替えて使う(2026-11-13) |
 | `GYYM/SectionHeader` | セクション見出し(text-base bold)。見出しのすぐ右(12px 空ける)に `Show Count`(件数「全 X 件」、text-sm・muted-foreground、押せない)か `Show Inline Link`(見出し横のリンク。今は TOP で使っていない(2026-11-04 に「現在地を許可」を取りやめ)。`Inline Link` のラベルで文言を変える)。右端は `Show Action`(Link ボタン「もっと見る」「すべて見る」、押すと一覧へ)。件数と右端のボタンは同時に出してよい。高さは 32px(`height/h-8`)。中の Link ボタン(`Action`・`Inline Link`)は Size=xs(32px)にそろえる(2026-11-19)。2026-10-29 作成、2026-10-30 に件数の位置を見出しの横へ変更し、`Show Inline Link` を追加 |
-| `GYYM/ActivityTile` | 「アクティビティから探す」の写真(1:1、角丸 14)+ ラベル。2026-10-29 |
+| `GYYM/ActivityTile` | 「アクティビティから探す」の写真(1:1、角丸 18 `rounded-2xl`)+ ラベル。2026-10-29(2026-11-20 に角丸を 14 → 18) |
 | `GYYM/InfoBanner` | お知らせ・キャンペーンの枠(運営が出し分け)のプレースホルダー。2026-10-29 |
 | `GYYM/NestedCheckbox`(Open=No / Yes)・`/Parent`・`/Child` | チェックボックス兼アコーディオン(分類 + 配下)。選べない行は `State=Disabled`、最後の行は `Show Separator` をオフ。shadcn の Collapsible + Checkbox。[2026-10-21 の判断](../decisions/2026-10-21-nested-checkbox-collapsible.md) |
 

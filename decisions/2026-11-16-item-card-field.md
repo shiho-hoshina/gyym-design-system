@@ -13,7 +13,7 @@
    - くり返さない読み物は、見出し + 本文。
    - shadcn 公式に Item と Card の使い分けはない(Item と Field の使い分けだけある)。
 2. **Item のスタイル**: `Variant=Default`(押せる行でも Outline は使わない)、角丸 0。くり返し並ぶときだけ行の間に下線、最後の Item の下には線なし。
-3. **Card のスタイル**: shadcn の Card 1 種類。角丸 26(`rounded-4xl`)、枠線 `custom/foreground\5`、影 `shadow/sm`、背景 `base/card`。
+3. **Card のスタイル**: shadcn の Card 1 種類。角丸 26(`rounded-4xl`。→ 2026-11-20 に 18 に変更、[判断](2026-11-20-radius-by-role.md))、枠線 `custom/foreground\5`、影 `shadow/sm`、背景 `base/card`。
 4. **パレットの色を直接使わない**。用途の変数(`3. Mode`)に置き換える([color.md](../foundations/color.md) 原則 1 の徹底)。
 
 ## 理由

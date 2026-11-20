@@ -134,7 +134,7 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 
 - 旧 1 章「角丸 + 枠線は触れる部品の目印」と、旧 2 章「カードの種類(Standard / Elevated / Flat / Plain)」は、0 章に置き換えた。
   - 押せる行(Item)にも枠線を付けない。枠線と角丸が付くのは Card だけで、Card はいつも決める操作を持つ。
-  - Card は 1 種類(角丸 26・枠線 `custom/foreground\5`・影 `shadow/sm`)。
+  - Card は 1 種類(角丸 18 `rounded-2xl`(2026-11-20 に 26 から変更、[判断](../decisions/2026-11-20-radius-by-role.md))・枠線 `custom/foreground\5`・影 `shadow/sm`)。
 - 旧ルールで書かれた画面(HTML モックの `.card.plain` など)は、部品を差し替えるときに 0 章に合わせる。
 
 ## 3. 区切り線で並べるリスト
