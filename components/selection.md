@@ -23,3 +23,9 @@
 - **MUST**: 1 行ずつ選ぶチェックボックスは、行の高さを 44px 以上にする(タップ領域。[accessibility.md](../foundations/accessibility.md))。Figma ではキットの `Checkbox`(`Type=Default`・`Control Placement=Start`)を枠で包み、上下の余白を `spacing/3-5`(14px)、行の間を 0 にする。
 - 問いの見出しは `Field / Legend`(`Variant=Legend`)、補足は Legend の説明(`Show Description`)に入れて見出しの近くに置く。同じ画面のほかの問い(コメント欄など)も Legend にそろえる。
 - 適用: N3 退会理由([判断](../decisions/2026-11-18-settings-components.md))。
+
+## 選択肢が多いときの選び方(2026-11-20)
+
+- **SHOULD**: 選択肢が多い一覧(国籍・都道府県など)から 1 つを選ぶ欄は、押すと**検索付きの `GYYM/Drawer`** を開く。キットの `Select / Menu`(欄の下に出るメニュー)は、選択肢が少ないとき(時間の 10 分刻みなど)に使う。
+- 同じ画面の選ぶ欄は、押したときの動きをそろえる(B3 では国籍と都道府県のどちらも Drawer)。
+- 中身と動きは [auth.md](../patterns/auth.md) 4 章「国籍・都道府県の選び方」。

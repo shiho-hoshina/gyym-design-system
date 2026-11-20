@@ -151,3 +151,8 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
   - 実装では、行は `align-items: flex-start`、矢印だけ `align-self: center` にする。
 - **MUST**: 行の右端の **× のクリアボタン**(E4 の第 1・第 2 希望)も、矢印と同じく行の高さの中で上下中央に置く(2026-11-17、ユーザーの判断)。Figma では Button を縦の auto layout の枠(`Action Wrap`、高さは `Fill`、中身は上下中央)で包んで `Flex` スロットに入れる。
 - 適用: D5 施設詳細のプログラムの行(`D5 施設詳細_v2`・`D5-2`)。2026-11-16 にユーザーが決めた。
+
+## Field のエラー
+
+- `Field` の `Data Invalid=True` では、ラベルと説明の文字がどちらも `base/destructive`(赤)。説明にエラーの文(例: 「正しい日付を入力してください」)を入れる。ライブラリの `Field` を 2026-11-20 に変更(キットの初期は説明が `base/muted-foreground`)。[B3 の判断](../decisions/2026-11-20-b3-initial-state.md)
+- 横並びの `Field Group`(`Orientation=Horizontal`)は、中の欄を**上端でそろえる**(`Items` の並びを上端そろえ。キットの初期は上下中央)。片方の欄にだけエラー文が出ても、もう片方の欄がずれないようにするため。ライブラリを 2026-11-20 に変更。[B3 の判断](../decisions/2026-11-20-b3-initial-state.md) 11
