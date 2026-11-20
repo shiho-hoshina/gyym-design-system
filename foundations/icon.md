@@ -56,6 +56,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 - 塗りのある Button のアイコンだけのサイズの `Disabled` は `custom/grey-400 dark:grey-500`。
 - 以前のルール(Ghost・Link と、文字付きの Outline のアイコンは primary)はやめた。文字付きの Outline・Ghost は、アイコンを文字と同じ色にして 1 つのまとまりに見せる。アイコンだけの Outline・Ghost は、ほかのアイコンと同じ基本色にする。
 - 例: I4 の「カードを追加」(Outline・`default`)は `base/foreground`、I8 の ⋮(Ghost・`icon-sm`)は `base/muted-foreground`。
+- 2026-11-20 に画面ファイルを点検した(ユーザーがライブラリのアイコンだけの Outline・Ghost を `base/muted-foreground` にして公開したあと)。アイコンが `base/primary` だったのは 14 件。お気に入り ON の 9 件(C2・C2-2 の施設カード、F1)はそのまま残し、戻るボタンの 5 件(D1 の上部、D4-7・D4-9・D4-10・D4-11 の Drawer の上部)は画面での上書きを外して部品の初期の色に戻した(ユーザーの判断)。
 
 ### お気に入りのハート(2026-10-30、部品は 2026-11-13 に変更)
 
