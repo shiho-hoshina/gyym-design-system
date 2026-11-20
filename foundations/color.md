@@ -94,6 +94,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
    - **グラデーションは使わない。** 変数につなげられないため、単色の変数にする。
      - 例外: 写真の上の暗幕(施設詳細の写真の下端、カルーセルのバーの下)だけは黒のグラデーションを使う。上端は 2026-11-16 にグラデーションをやめ、ステータスバーの高さの帯(`GYYM/StatusBar` の `Overlay`)にした。色止まりを `overlay/badge-dark` と `tailwind colors/base/transparent` につなぎ、濃さは塗りの不透明度で調整する(2026-11-13 [判断](../decisions/2026-11-13-detail-hero-and-scroll-header.md))。
    - **影はライブラリのエフェクトスタイル(`shadow/sm`、`shadow/md` など)を使う。** スタイルに合わないときも、影の色は `shadow/*/color` などの変数につなぐ。
+   - **フォーカスの輪**はエフェクトスタイル `focus/default`(色は `Primary/50`、広がり 3px)。エラーの欄は `focus/destructive`。2026-11-20 に `focus/default` の色を灰色(`custom/outline`)から `Primary/50` に変えた([判断](../decisions/2026-11-20-focus-ring-primary-50.md))。
    - 半透明の色は、変数自体にアルファを持つもの(`alpha/*`、`overlay/badge-dark` など)を使う。暗くする幕のように変数がないものは、黒(`tailwind colors/base/black`)につないで、塗りの不透明度で調整する。
    - 使いたい色がライブラリにないときは、画面で作らない。ライブラリに変数を足して公開してから使う([判断の記録](../decisions/)も残す)。
      - **MUST: ライブラリに色(変数)を足すときは、必ず担当者の承認を得る。** 承認の前に足したり、画面で仮の色を使ったりしない。
