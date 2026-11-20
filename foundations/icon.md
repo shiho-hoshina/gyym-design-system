@@ -19,7 +19,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 |---|---|---|
 | Toggle | Default・Outline の全状態(Disabled を除く) | **Toggle Group** の中の Toggle は基本色のまま。**`Pressed` は塗り(`base/accent`)の上なので、文字と同じ `base/accent-foreground`**(2026-11-16) |
 | Button | `Link` のアイコン。`Outline`・`Ghost` のアイコンだけのサイズの `Hover` | `Outline`・`Ghost` の `Default`・`Disabled` は primary にしない(下の「Button のアイコンの色」)。Default・Secondary・Destructive は、塗りの上の文字色(`primary-foreground` など)に合わせる。**お気に入りボタンは下の別ルール** |
-| Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`)。**アイコンとラベルの両方**を `base/primary` にする(2026-11-10) | 選択していないタブは基本色 |
+| Tab bar(`GYYM/TabItem`) | 選択中のタブ(`State=Active`)。**アイコンとラベルの両方**を `base/accent-foreground` にする(背景 `base/accent` の上。2026-11-20 に `base/primary` から変更。[判断](../decisions/2026-11-20-floating-tabbar.md)) | 選択していないタブは基本色 |
 | Select のメニュー(`Select Menu / Item`) | `Variant=Checkbox` の選んでいる印(`tick-02`)。Default・Hover・Hover (Translucent) のすべて(2026-11-20、ユーザーの判断) | 印のない行はアイコンなし。キットの初期は `base/popover-foreground`。国籍・都道府県の Drawer(B3-9)と時間の Select(D4)で使う |
 | `GYYM/SearchInput` | 先頭の検索アイコン | クリア(×)とチップの ⊗ は基本色 |
 | `GYYM/ActivityShortcut`(検索カードのアクティビティ) | アイコン(`State=Default`・`Selected` とも)(2026-11-13) | — |

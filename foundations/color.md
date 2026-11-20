@@ -36,7 +36,7 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 | primary / primary-foreground | primary/400 / **grey/0(白)** | **primary/400** / grey/800 |
 | secondary / secondary-foreground | secondary/400 / secondary/800 | grey/700 / grey/50 |
 | muted / muted-foreground | grey/100 / grey/500 | grey/700 / grey/400 |
-| accent / accent-foreground | primary/50 / primary/800 | grey/600 / grey/50 |
+| accent / accent-foreground | primary/50 / **primary/500**(2026-11-20 に Figma の値に合わせて訂正。以前の表は primary/800) | grey/600 / grey/50 |
 | destructive / destructive-foreground | error/500 / error/50 | error/400 / error/50 |
 | border / input | grey/200 / grey/200 | 白 10% / 白 15% |
 | ring | primary/400 | grey/500 |
@@ -75,7 +75,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 | primary/500 / 白(link) | 2.61 | OK(AA には届かない)。link の文字 |
 | 白 / primary/400 | 2.07 | OK(AA には届かない)。2026-10-15 に例外として白で確定 → 2026-11-04 の基準変更で例外ではなくなった |
 | primary/700 / 白 | 4.88 | OK(白地のリンク・テキストは 700 以上) |
-| primary/800 / primary/50(accent) | 7.34 | OK |
+| primary/500 / primary/50(accent-foreground / accent) | 2.41 | OK(AA には届かない)。タブバーの選択中など |
 | secondary/800 / secondary/400 | 5.31 | OK |
 | success/500 / 白 | 1.98 | **基準未達**。文字には使わない → `success-text` = success/700(4.99) |
 | warning/500 / 白 | 2.80 | OK(AA には届かない)。文字は従来どおり `warning-text` = warning/700(5.18) |
@@ -105,7 +105,7 @@ Primary の1色相で、明暗の差で系列を区別する。Dark は背景が
 5. 削除・キャンセルなど取り消せない操作(destructive)は **error 系だけ**で表す。独自の赤を作らない。
 6. 補足の文字は muted-foreground に揃える。灰色の文字を場面ごとに作らない。
 7. ~~ステータスバー・アプリ上部のブランドバーの色は `brand/primary-dark`(`#022B2B`)。~~ → Luma 版では、スクロール前はブランド色(primary/400)、スクロール後は白、ダークでは黒(2026-10-18 [判断](../decisions/2026-10-18-luma-color-and-component-updates.md))。
-8. アイコンの色は `base/muted-foreground` が基本。Toggle・Button・Tab bar の選択中・`GYYM/SearchInput` だけ `primary/400`(変数は `base/primary`。[icon.md](icon.md)、2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。キットの `Empty` のアイコンは、2026-11-17 から `Empty / Media` の背景の上の文字色 `base/accent-foreground`。
+8. アイコンの色は `base/muted-foreground` が基本。Toggle・Button・`GYYM/SearchInput` だけ `primary/400`(変数は `base/primary`。Tab bar の選択中は 2026-11-20 から背景 `base/accent` の上の `base/accent-foreground`([判断](../decisions/2026-11-20-floating-tabbar.md))。[icon.md](icon.md)、2026-10-29 [判断](../decisions/2026-10-29-icon-color.md))。キットの `Empty` のアイコンは、2026-11-17 から `Empty / Media` の背景の上の文字色 `base/accent-foreground`。
 9. ライト／ダークで値が変わる変数を新しく作るときは `custom/<ライト> dark:<ダーク>` の名前にし、コード用の設定を付ける([判断](../decisions/2026-10-18-variable-naming-and-code-syntax.md))。
 10. **画面の背景は白(`base/background`)にする**(2026-11-11 [判断](../decisions/2026-11-11-screen-patterns-and-background.md))。画面のフレームと、本文を包む全幅の枠の両方。灰色(`grey/50` など)の背景の上に白い区画を並べる作りにはしない。区切りが必要なときは余白・`Separator`・カードの枠線で表す。
    - 例外: ブランド色を背景にする TOP(C1 / C2)の上部(原則 7)。
