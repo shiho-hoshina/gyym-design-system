@@ -80,7 +80,7 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 
 ## 8. Luma 版ライブラリ(2026-10-16〜・アプリの画面用の現行)
 
-1〜7 は Vega 版の内容。アプリの画面(APP_Claudeテスト の `GYYM_TOP_App_Luma_*`、検索一覧の「Luma版」)は Luma 版で作る。
+1〜7 は Vega 版の内容。アプリの画面(Native APP ‐ Renewal(旧 APP_Claudeテスト)の `GYYM_TOP_App_Luma_*`、検索一覧の「Luma版」)は Luma 版で作る。
 色と部品の変更の経緯は [2026-10-18 の判断](../decisions/2026-10-18-luma-color-and-component-updates.md)。
 
 ### ファイル
@@ -88,7 +88,29 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 | ファイル | 役割 | URL |
 |---|---|---|
 | for GYYM_shadcn/ui kit for Figma - Luma - May 2026 | ライブラリ(現行)。GYYM 部品は「GYYM」ページ | https://www.figma.com/design/ZTiuVUbqN6gMReSmKhSPjw |
-| APP_Claudeテスト | 画面を描くファイル | https://www.figma.com/design/4FMajNT5c3GvM7H8muWDGE |
+| Native APP ‐ Renewal(旧名 APP_Claudeテスト) | 画面を描くファイル(リニューアルの画面)。ページは A. 認証〜N. 設定 | https://www.figma.com/design/4FMajNT5c3GvM7H8muWDGE |
+
+### 画面ファイルの触らないセクション(大前提)
+
+- **MUST**: 画面ファイルの「old」「検討」「参考」のセクションの中にあるアートボードは**変更しない**(読むのはよい)。
+- 全ページをまとめて点検・修正するときも、これらのセクションの中は対象から外す。
+  - 理由: 過去の版・検討中の案・参考の画面を残しておく場所で、今のルールに合わせて直すと記録の意味がなくなるため。
+
+### 画面・部品を作る前に読む文書
+
+新しい画面や部品を作る前・直す前に、該当の文書を読み、そのルールに沿って作る。文書と手元の画面が食い違ったら、**文書(このリポジトリ)が正**。
+
+| 作るもの | 読む文書 |
+|---|---|
+| 色(アイコン以外も) | [foundations/color.md](../foundations/color.md) |
+| アイコン(色・使うアイコン・大きさ) | [foundations/icon.md](../foundations/icon.md) |
+| 文字・余白・角丸 | [foundations/typography.md](../foundations/typography.md)、[foundations/layout.md](../foundations/layout.md)、[foundations/shape-and-elevation.md](../foundations/shape-and-elevation.md) |
+| 文言 | [foundations/writing.md](../foundations/writing.md) |
+| 部品の使い分け | [components/](../components/README.md)、このファイル |
+| 画面・フロー | [patterns/](../patterns/)(ナビゲーション、検索、予約 など) |
+| iOS らしさ | [platform/native-app/ios/](../platform/native-app/ios/) |
+
+作業中に新しいデザインの判断をしたら、該当の文書と [decisions/](../decisions/README.md) に日付と理由を書き足す。
 
 ### GYYM 部品(Luma の「GYYM」ページ)
 
@@ -130,6 +152,7 @@ HTML モックから取り込んだ画面を直したときに見つかった間
 - [ ] すべての色(塗り・線・文字・影)が Luma の変数かエフェクトスタイルにつながっている。グラデーションや直書きの色がない([color.md](../foundations/color.md) 原則 1)
 - [ ] 画面の背景は `base/background`(白)。画面のフレームにも、本文を包む全幅の枠にも `grey/50` を使っていない
 - [ ] 状態によって中身が変わる画面は、状態ごとに別のアートボードに分けている(1 枚に全部の状態を重ねていない。下の「表示パターンの分け方」)
+- [ ] 角丸は役割の段([shape-and-elevation.md](../foundations/shape-and-elevation.md) 1.2)に合っていて、`border-radius/*` の変数につながっている。画面側で部品の角丸を上書きしていない(2026-11-20)
 
 ### 表示パターンの分け方(2026-11-11)
 
@@ -181,3 +204,4 @@ HTML モックから取り込んだ画面を直したときに見つかった間
 2. 画面ファイルで**ライブラリの更新を「すべて更新」で取り込む**。部品は API で差し替えられるが、変数の値の変更は取り込みをしないと画面に届かないことがある(ダークの primary を緑にしたときに発生)。
 3. 取り込み後、画面をライト／ダークの両方で確認する。
 4. 部品の中に入れた部品(`GYYM/NestedCheckbox` の中の `Parent` など)は、「すべて更新」のあとも古い版のままのことがある(2026-10-21、`Show Separator` が届かなかった)。新しいプロパティが出ないときは、部品のキーから最新版を読み込んで差し替える。
+5. 部品そのものも、「すべて更新」のあとに古い版の写しのまま残ることがある(2026-11-20、角丸を変えた Item・Select / Menu・GYYM/ShopCard・Empty / Media・Alert Dialog。同じ公開の Card は届いた)。公開のあとは、画面の部品の値をライブラリの値と突き合わせて確かめる。古いものは、部品のキーから最新版を読み込んで差し替える(277 個差し替えて、文字の上書きはすべて残った。[判断](../decisions/2026-11-20-radius-by-role.md))。
