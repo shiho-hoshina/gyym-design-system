@@ -15,6 +15,7 @@
 
 - **MUST**: タップできる要素は最小 **44×44pt**(Apple HIG)。見た目が小さいアイコンでも、タップ領域は 44×44 を確保する。
 - **MUST**: Android も iOS とそろえて最小 **44×44dp** にする(2026-11-16、ユーザーの判断。[判断](../decisions/2026-11-16-tap-area-android.md))。Android の標準の目安(48×48dp)には合わせない。
+- **MUST**: 入力欄(Input・InputGroup・InputOTP・Select・Combobox・Date Picker・Time Picker)と、選択肢のメニューの行(Select・Combobox)は、ライブラリの部品で高さ 44px にしてある。画面側で低く上書きしない(2026-11-19。[判断](../decisions/2026-11-19-input-height-44.md))。Select の Size=sm は 36px(画面で使うときはタップ領域を 44 以上にする)。
 
 ## 3. ラベル
 

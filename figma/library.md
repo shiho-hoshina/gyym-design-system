@@ -58,6 +58,7 @@ primary-foreground は白(`grey/0`)で確定(2026-10-15)。`brand/primary-dark` 
 | `GYYM/ActivityOptionRow` | shadcn Item + 字下げ Checkbox + Separator | D4'' |
 
 shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Switch, Item, Separator, Aspect Ratio, Lucide アイコン)はキットのものをそのまま使う。
+- 例外: 入力系の部品(Input・InputGroup・InputOTP・Select・Combobox・Date Picker・Time Picker)とメニューの行の高さを、キットの 36px から 44px にした(Select の sm は 32 → 36)。Button の高さも xs 32 / sm 36 / default 44 / lg 48 に上げた。入力欄の左右の余白は 16px(`spacing/4`。Combobox / Item は右 8px、Multiple は 6px のまま)。2026-11-19。[判断](../decisions/2026-11-19-input-height-44.md)
 - 例外: `Badge` に `Variant=Fitness`・`Variant=Wellness` を足し、`Outline` の文字を grey/600(`custom/grey-600 dark:grey-300`)、アイコンを `base/muted-foreground` にした(2026-11-13。[badge-and-chip.md](../components/badge-and-chip.md))。
 
 ## 6. 部品を作る・使うときの注意
@@ -111,7 +112,7 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 | `GYYM/SearchCard` | TOP の検索カード。SearchInput(Outline)+ アクティビティのショートカット(`Show Shortcuts`、押すとその場で検索欄にチップを足す)+ 検索ボタン(「この条件で検索する」)。2026-10-29。2026-10-30 に日付の行(`Show Dates`)を削除 |
 | `GYYM/ActivityShortcut`(State=Default / Selected) | 検索カードのアクティビティ(アイコン + ラベル)。Selected は背景 `base/accent`。2026-10-29 |
 | `GYYM/Icon/favourite-filled` | 塗りのハートのアイコン(16px)。HugeIcons の `favourite` の線を内側まで塗ったもの。色は `base/primary`。2026-10-30。お気に入り ON のとき、キットの Button(Outline・icon-sm)の中のアイコンをこれに差し替えて使う(2026-11-13) |
-| `GYYM/SectionHeader` | セクション見出し(text-base bold)。見出しのすぐ右(12px 空ける)に `Show Count`(件数「全 X 件」、text-sm・muted-foreground、押せない)か `Show Inline Link`(見出し横のリンク。今は TOP で使っていない(2026-11-04 に「現在地を許可」を取りやめ)。`Inline Link` のラベルで文言を変える)。右端は `Show Action`(Link ボタン「もっと見る」「すべて見る」、押すと一覧へ)。件数と右端のボタンは同時に出してよい。2026-10-29 作成、2026-10-30 に件数の位置を見出しの横へ変更し、`Show Inline Link` を追加 |
+| `GYYM/SectionHeader` | セクション見出し(text-base bold)。見出しのすぐ右(12px 空ける)に `Show Count`(件数「全 X 件」、text-sm・muted-foreground、押せない)か `Show Inline Link`(見出し横のリンク。今は TOP で使っていない(2026-11-04 に「現在地を許可」を取りやめ)。`Inline Link` のラベルで文言を変える)。右端は `Show Action`(Link ボタン「もっと見る」「すべて見る」、押すと一覧へ)。件数と右端のボタンは同時に出してよい。高さは 32px(`height/h-8`)。中の Link ボタン(`Action`・`Inline Link`)は Size=xs(32px)にそろえる(2026-11-19)。2026-10-29 作成、2026-10-30 に件数の位置を見出しの横へ変更し、`Show Inline Link` を追加 |
 | `GYYM/ActivityTile` | 「アクティビティから探す」の写真(1:1、角丸 14)+ ラベル。2026-10-29 |
 | `GYYM/InfoBanner` | お知らせ・キャンペーンの枠(運営が出し分け)のプレースホルダー。2026-10-29 |
 | `GYYM/NestedCheckbox`(Open=No / Yes)・`/Parent`・`/Child` | チェックボックス兼アコーディオン(分類 + 配下)。選べない行は `State=Disabled`、最後の行は `Show Separator` をオフ。shadcn の Collapsible + Checkbox。[2026-10-21 の判断](../decisions/2026-10-21-nested-checkbox-collapsible.md) |

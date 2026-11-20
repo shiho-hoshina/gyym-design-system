@@ -10,6 +10,7 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-11-19 | [入力欄・メニューの行・Button の高さを見直す(入力欄と Button の default を 44px に)](2026-11-19-input-height-44.md) |
 | 2026-11-18 | [設定(N)の画面を部品・余白・文字スタイルにつなぎ直す(行は Item、退会・ログアウトは赤くしない、N4 は I15 の形、N5 とアラートの画面を足す)](2026-11-18-settings-components.md) |
 | 2026-11-18 | [部品は「押すと何が起きるか」で選び、情報の多さは部品の中で受け止める(I11 のプランを GYYM/PlanChoice に)](2026-11-18-choose-component-by-interaction.md) |
 | 2026-11-18 | [ポイント・決済(I)の画面を部品・余白・文字スタイルにつなぎ直す(ヒーローを 1 つの形に、内訳は Item default、GYYM/CardBrand、I3 を 2 枚に)](2026-11-18-points-payment-components.md) |

@@ -12,4 +12,6 @@
 
 - サイズ: small / medium(標準)/ large。横幅いっぱいにする指定がある。
 - ラベルの長さは [`../foundations/writing.md`](../foundations/writing.md)、タップ領域は [`../foundations/accessibility.md`](../foundations/accessibility.md)。
-- サイズごとの高さ・余白の数値は Figma を正とする(未転記)。
+- サイズごとの高さ(2026-11-19 から。[判断](../decisions/2026-11-19-input-height-44.md)): xs / icon-xs **32**、sm / icon-sm **36**、default / icon **44**、lg / icon-lg **48**。キットの値(24 / 32 / 36 / 40)から、default がタップ領域の 44 に届くように上げた。
+- 44 未満のサイズ(xs・sm)を使うときは、実装でタップを受ける範囲を 44 以上にする。
+- 左右の余白の数値は Figma を正とする(未転記)。
