@@ -143,6 +143,7 @@ Figma では `Primary/400` ではなく、Light / Dark のモードを持つ `ba
 | 日付・予約 | `calendar-03` | |
 | 予約なし(空の状態) | `calendar-remove-02` | TOP(C2)の「予約中」の空の状態。32px |
 | 時間・ポイントの期限 | `clock-01` | |
+| 駅・最寄り駅 | `train-01` | お気に入り(F1)の施設の行で、駅名の左に 14px(幅 `width/w-3,5`・高さ `height/h-3,5` の変数につなぐ)・`base/muted-foreground`(2026-11-24) |
 | 待ち・審査中 | `hourglass` | |
 | 読み込み中 | `loading-03` | |
 | 通知 | `notification-01` | `GYYM/AppBar` の中 |
