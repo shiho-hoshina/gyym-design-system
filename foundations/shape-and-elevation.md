@@ -31,6 +31,7 @@
 | A | 触れる部品(押す・1 行で入力する・切り替える) | ピル型(高さの半分以上)。今の部品は 22(`3xl`)・26(`4xl`)・`full` | Button(26)、Input・Select・InputOTP・Date Picker・Toggle(22)、チップ(Multiple Selection Item 22)、GYYM/SearchInput(26)、TabItem・TabBar・Slider・AllPhotosButton・Sonner / Action(full) |
 | B | 面(中身を入れる箱。タップできるカードも含む) | **18**(`2xl`) | Card、Dialog、Alert Dialog、Popover、Select / Menu・DropdownMenu・Combobox List、Hover Card、Textarea・複数行の InputGroup、Empty、Accordion、Item(Outline・Muted)、RadioButton・Checkbox・Switch の Box、GYYM/FacilityCard・ShopCard・InfoBanner・PlanChoice、GYYM/ActivityShortcut の Selected の背景、地図の枠 |
 | B' | 単独で置く写真 | **18**(`2xl`) | GYYM/ActivityTile の写真、D4-2 のアクティビティの写真 |
+| D' | 押せない写真(情報として見せるだけ) | 8(`md`) | 予約の情報の写真(E1・E3・E5-3・E5-4 の 80px。2026-11-24) |
 | C | 画面の大きな面(装飾) | 26(`4xl`)、上の角だけ | TOP・D5・D6・H1 の本文、Drawer・GYYM/Drawer |
 | D | 読むだけの小さな部品 | 8(`md`) | Alert、Sonner、Tooltip |
 | B″ | 面の中で触れる行 | 14(`xl`) | メニューの行(Select Menu / Item・DropdownMenu / Item・Combobox / Menu Item) |
@@ -38,6 +39,7 @@
 | — | 端まで並ぶ行・帯、カードの端に接する写真 | 0 | Item の行(Default)、全幅の帯、FacilityCard の写真(カードの角で切り取る) |
 
 - 迷ったら「ユーザーがそこを押す・打つか」で A か B を決める。押す面積が大きい箱(カード)は B。
+- 写真も同じ考え方: 押せる写真(ActivityTile など)は 18、押せない写真は 8(読むだけの部品の D と同じ段。2026-11-24、ユーザーの判断)。
 - 中にあるものの角丸は、外の枠以下にする。中のものが外の枠の端に接するときは角丸 0 にして、外の枠で切り取る。
 - メニューの中の行(Select Menu / Item・DropdownMenu / Item・SubTrigger・Combobox / Menu Item)は **14**(`xl`)。外の 18 から内側の余白 6px を引いた 12 が同心円の値で、12 の変数がないため、触れる部品として丸めの 14 にした(2026-11-20)。
 

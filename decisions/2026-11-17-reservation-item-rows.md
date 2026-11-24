@@ -20,7 +20,7 @@
    - 見出し(「ポイント利用」「アクセス」「希望した日時」「希望の日時を選んでください」)は `GYYM/SectionHeader`。
    - E1 の「残席」は Badge をやめて、ほかの値と同じテキストにした(状態ではなく値のため)。
    - 「承認制プログラム」のバッジは `Outline`(アクティビティ以外の属性。[badge-and-chip.md](../components/badge-and-chip.md))。
-   - E4 の「※仮予約は…」は Alert(`Warning`)、E5-2 の「施設が確認中です」は Alert(`Default`)。
+   - E4 の「※仮予約は…」は Alert(`Warning`)、E5-2 の「施設が確認中です」は Alert(`Default`)(2026-11-24 に大見出し + 説明文へ変更。[判断](2026-11-24-result-heading-text.md))。
    - E4 の「第3希望(任意) タップして選択」は Item(右に `Chevron Wrap` の矢印)にして、第 1・第 2 希望とそろえた。お気に入り登録は Checkbox の中のラベル(`Label Text`)を使った。
    - 文字はすべて Luma のテキストスタイルにつないだ。11px(ライブラリにない)は 12px(`text-xs`)、28px の時刻は E1 と同じ `text-2xl/leading-normal/bold`、14px Medium(`text-sm` の medium はライブラリにない)は `text-sm/leading-normal/bold`。
    - 自動レイアウトの余白・間隔は `spacing/*` の変数につないだ。取り込みのときの `…:margin` の枠は消すか、余白を 0 にした。

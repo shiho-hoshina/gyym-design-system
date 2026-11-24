@@ -128,7 +128,7 @@ shadcn の部品(Card, Button, Badge, Avatar, InputGroup, Select, Checkbox, Swit
 | `GYYM/FacilityCard` | 写真 16:9 + 施設名(1 行)/ アクティビティ / 駅 / ポイント。幅 256px。表示切り替え: `Show Activity`、`Show Last Visit`(よく行く施設の「前回：…」)、`Show Distance`(近くの施設で、指定エリアからの距離)、`Show Action`(「同じ内容で予約」など)。2026-10-29 に追加。2026-10-30: 距離は写真の左上のバッジに変更(Badge Default・枠線なし、背景 `overlay/badge-dark` = grey/900 74%、文字とアイコンは白 `grey/0`、左にエリアのアイコン `location-01`。文字は距離だけ(例: 350m)で、`DistanceBadge` の Badge Text で変える。左上の角丸だけ 14px)。写真の右上にお気に入りボタン(`Show Favorite`、全カードで表示)。2026-11-13 から中身はキットの Button(Outline・icon-sm)。インスタンスの中の Button のアイコンを差し替えて Off / On を切り替える(それまでは `GYYM/FavoriteButton`) |
 | `GYYM/TabItem`・`GYYM/TabBar` | ボトムタブ。ラベルは `text-2xs/leading-none/*`。2026-11-20 から浮いた角丸のバー(外枠は透明、左右 16px・上 8px の余白、バーは `base/card`・枠線 `base/border`・`rounded-full`・`shadow/lg`、高さ 98px)。選択中は `base/accent` の角丸の背景 + `base/accent-foreground`([判断](../decisions/2026-11-20-floating-tabbar.md)) |
 | `GYYM/SearchInput`(Variant=Default / Outline × State=Empty / Empty Focus / Default / Focus / Typing / Typing Scrolled / Filled) | キーワード入力欄。高さ 44px。**プレースホルダー(「エリア、アクティビティ、キーワード」)はチップが 0 件のときだけ表示**(State=Empty / Empty Focus)。チップがあるときは出さない。プレースホルダーは `Placeholder` プロパティ、入力した言葉は `Keywords` スロットの中の文字(`Keyword`)。**チップは用意されたマスタデータを選んだときだけ使い、自由入力の言葉は Keyword で表示する。キーワードは語数に制限をかけず、続くときは 12px 空けて並べる**(スロットの中の Keyword を複製して増やす)。**全体は常に左寄せ(チップやキーワードの数で右に寄らない)。はみ出して入力位置が隠れそうなときだけ横スクロールし、先頭側を左の外へ流す**。Figma では収まる間は `Typing`、はみ出したときは `Typing Scrolled`(スクロールした瞬間の絵。内部が右揃えなのは描画の都合で、実装で右寄せにする意味ではない)。条件のチップ(Combobox の Multiple Selection Item、元の高さ 32px のまま)とキーワードを 1 行で横スクロール。**背景は置き場所で使い分ける**: `Variant=Default`(背景 `base/input`、グレー)は検索条件のドロワー(D4、`GYYM/Drawer`)の中だけ。`Variant=Outline`(背景 `base/background`、白 + 枠線 `base/input`)は TOP の検索カードと検索結果一覧。2026-10-30 |
-| `GYYM/Drawer` | 検索条件のドロワー。Header / Content / Footer はスロット |
+| `GYYM/Drawer` | 下から出るドロワー(検索条件、1 つを選ぶ一覧)。Header / Content / Footer はスロット。高さは検索条件なら上から 24px まで、選ぶ一覧なら中身に合わせて上から 120px まで([selection.md](../components/selection.md)「Drawer の高さ」) |
 | `GYYM/ShopCard` | 検索結果一覧の店舗カード。写真 2 枚 + 点のインジケーター + お気に入り(キットの Button Outline icon-sm。2026-11-13 に `GYYM/FavoriteButton` から戻した)/ 店舗名・評価・アクセス / PlanList スロット(`GYYM/PlanItem` を最大 3 件)/ フッター「すべてのプランを見る（総件数）」(`Show Footer`)。仕様は [patterns/search-filter.md](../patterns/search-filter.md) 3-3 |
 | `GYYM/PlanItem`(Type=Schedule / Ticket) | 店舗カードの中のプラン行。写真 100×112px 固定(上段の最小の高さ 112px、バッジ 2 行 + プラン名 2 行のときだけ 138px)+ バッジ・プラン名・時間とポイント。Schedule は時間の枠(最大 5 +「もっと見る」、横スクロール)、Ticket は「残n席」+「入場チケットを購入する」。最後の行は `Show Divider=false`。仕様は 3-4 |
 | `GYYM/TimetableItem` | お気に入りのタイムテーブル(F2)の行。写真 64×64px(`rounded-xl`)+ 施設名(`text-base/leading-normal/bold`・2 行まで・末尾省略)+ プログラム名(`text-xs/leading-normal/normal`・`base/muted-foreground`・1 行・末尾省略)/ 下の段に 日時・ポイント(数字 +「pt」)・残席(「残」+ 数 +「席」)を 14px 間隔で並べ(すべて `text-sm/leading-normal/bold`、幅は中身に合わせる)、右端に予約の Button(`Default`・`xs`)。文字のプロパティ: `Name`・`Program`・`Date`・`Points`(数字だけ)・`Seats`(席数の数字だけ)。2026-11-24 にユーザーが調整(区切り線をやめ、日時・ポイント・残席の固定幅を外した)。写真は `Image` の塗りを画面で差し替える。幅 375px で、画面では幅いっぱい(Fill)。`Cards` セクション。2026-11-24 にユーザーが作った見本(画面ファイルの「Item参考」)から部品化 |
@@ -173,6 +173,47 @@ HTML モックから取り込んだ画面を直したときに見つかった間
   - 画面のフレームとして置いた部品(D4 の状態別の `GYYM/Drawer` など)は、画面名なのでそのまま。
   - TOP の画面に残っていた旧名の `GYYM/Header`(ライブラリの古い版)は、同じ部品の最新版 `GYYM/AppBar`(Type=Home)に差し替えた。
 - HTML の class 名も同じ考え方で揃えている(shadcn の部品名。対応表は `gyym-mockup/docs/css-components.md`)。
+
+### 画面のレイヤー構造(2026-11-24)
+
+- **MUST**: 画面のレイヤーは **HTML のコードの構造** と考え、意味のない入れ子を作らない。開発者が読んでそのまま組めることを目指す([判断](../decisions/2026-11-24-layer-structure.md))。
+- **外す枠**(部品ではない普通のフレーム):
+  - 中身が 1 つだけで、見た目(塗り・線・影・角丸・clip)を持たない枠。
+  - 上下の余白(HTML の margin に当たるもの)だけを持つ枠。縦の間隔は親の `gap` だけで付ける(下の「本文の組み方」)。
+  - 文字を包むだけの枠(`Paragraph:margin > Paragraph > TEXT` など)。TEXT を直接置き、間隔は親の `gap` / `padding` で付ける。
+  - 空の枠、隠したまま使っていない層。
+- **残す枠**: 見た目を持つ枠(下のボタンの帯・面など)、中身が 2 つ以上でまとまりに意味がある枠、兄弟と違う並びの向き・間隔が要る枠。
+  - 2026-11-24 にキットの `Item` の左右の余白が 0 になった(ユーザーがライブラリで変更・公開)ので、画面の端からの 16px は `Main` が持つ。中の枠に左右の余白は付けない。
+- **本文の組み方**(2026-11-24。E ページで決めて全ページに当てる):
+
+  ```
+  画面
+  ├ GYYM/StatusBar
+  └ Body
+    ├ GYYM/AppBar(・Tabs)
+    ├ Main         上 24(spacing/6)・左右 16(spacing/4)・下 32(spacing/8)・まとまりの間 24(spacing/6)
+    │ ├ Row / Item / List / Alert など   そのまま置く(左右の余白の枠で包まない)
+    │ └ Section             GYYM/SectionHeader と中身。間 8(spacing/2)
+    └ Footer / GYYM/TabBar  下についてくる部分(layout.md 3-2)
+  ```
+
+  - Section は「見出しと、そのすぐ下に続く中身」。見出しから離れて置く Alert などは Section に入れない。
+  - 上の数値は layout.md 3-0・3-1・3-2 と同じ。まとまりの間 24・Section の中 8・`Main` の左右 16 は、このとき新しく決めた。
+  - 横スクロールの行(E7 の Toggle Group の `Row` など)も `Main` の左右 16 の内側に入る。
+- **枠の名前**: 部品ではない枠は役割の名前にする(取り込み時の `Container`・`Container:margin`・`Frame 12` は残さない)。部品(インスタンス)の名前は今までどおり部品名のまま(上の「画面に置いた部品のレイヤー名」)。
+
+  | 名前 | 使う枠 | HTML |
+  |---|---|---|
+  | `Body` | 画面のフレームの中で、ステータスバーの下の全体(AppBar + 本文) | `<div class="body">` |
+  | `Main` | スクロールする本文(AppBar・Tabs と、下についてくる部分の間) | `<main>` |
+  | `Section` | 見出し(`GYYM/SectionHeader` など)と中身のまとまり | `<section>` |
+  | `List` | 同じ種類の行(Item・カードなど)の縦の並び | `<ul>` |
+  | `Row` | 横の並び | `<div class="row">` |
+  | `Stack` | 上のどれでもない縦の並び | `<div class="stack">` |
+  | `Footer` | 画面の下端のボタンの帯 | `<footer>` |
+
+- 直したあとは、すべての部品・文字の画面上の位置と大きさが変わっていないことを確かめる(1 回の use_figma の中で前後を比べ、ずれたらエラーにして取り消す)。
+- 対象: 画面ファイルの全ページ。「old」「検討」「参考」のセクションの中は対象外。元の画面と `_v2` がある画面(A・B・F・G・J・K・L・M)は `_v2` だけ。
 
 ### 部品にするルール(2026-10-29)
 
