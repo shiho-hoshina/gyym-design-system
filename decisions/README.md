@@ -13,6 +13,8 @@
 | 2026-11-27 | [読み物の行間を文字サイズの 180% にする(leading-reading)](2026-11-27-reading-line-height.md) |
 | 2026-11-27 | [Item・Card の中のタイトルのスタイルを決める](2026-11-27-item-card-title.md) |
 | 2026-11-27 | [見出しとラベルのスタイルを役割で決め、大見出しを GYYM/PageHeading にする](2026-11-27-heading-styles.md) |
+| 2026-11-27 | [選んでいる部品の枠線を Primary/300 にする](2026-11-27-radio-box-active-border.md) |
+| 2026-11-27 | [GYYM/TabBar の枠線を grey/100 にする](2026-11-27-tabbar-border-grey-100.md) |
 | 2026-11-26 | [フォームの見出し(Field / Legend)を Field のラベルにそろえる](2026-11-26-field-legend-label.md) |
 | 2026-11-25 | [GYYM/NestedCheckbox の左右の余白を 0 にする(画面の端からの 16 は画面側の一覧の枠)](2026-11-25-nested-checkbox-padding.md) |
 | 2026-11-25 | [中身の少ない結果・案内の画面では、ボタンを文章のすぐ下に置く(A2・A6)](2026-11-25-result-actions-near-text.md) |
