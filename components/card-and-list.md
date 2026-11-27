@@ -55,8 +55,8 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 - **MUST**: **角丸は 0**。
 - **MUST**: 行が**くり返し並ぶときだけ**、行の間に下線(`ItemSeparator`、`base/border`)を出す。**最後の Item の下には線を出さない**(3 章)。1 行だけのときは線を出さない。
 - **MUST**: Item のリストは**画面の幅いっぱい**に置く(2026-11-16、ユーザーが D5 で決めた形)。
-  - リストを入れる枠の左右の余白は 0。下線も画面の左端から右端まで引く。
-  - Item は `Size=default`(上下 14px・左右 16px の余白)。中身は Item の余白で画面の左右 16px にそろう。
+  - ~~リストを入れる枠の左右の余白は 0。下線も画面の左端から右端まで引く。~~ → 2026-11-24 から、キットの Item の左右の余白は 0。画面の端からの 16px は本文(`Main`)の左右の余白で取り、下線も左右 16px の内側に入る([layout.md](../foundations/layout.md) 3-3)。
+  - Item は `Size=default`(上下 14px・~~左右 16px~~ 左右 0 の余白)。
   - タブの下の中身の枠(`Content`)の上の余白は 12px。
   - 適用: D5(プログラム)、D5-5(基本情報)、D6-3〜D6-5(持ち物・設備・注意事項)、E4・E5(希望日時)、E7-1・E7-2(予約一覧)、H1(マイページのメニュー)、H2(プロフィール表示。縦並びなので Separator あり)。2026-11-17 [判断](../decisions/2026-11-17-mypage-components.md)。N1(設定トップ。グループの見出しは `GYYM/SectionHeader`、退会・ログアウトの行も赤くしない)。2026-11-18 [判断](../decisions/2026-11-18-settings-components.md)。
   - スイッチが主役の設定の行(H5 メール配信設定、N5 Push 通知設定)も、同じく画面幅いっぱい・行の間に Separator。行はキットの `Switch`(`Control Placement=End`、ラベル + 説明)を上下 14px・左右 16px の枠に入れる。
@@ -82,9 +82,10 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 - **MUST**: 新しいバリアントは作らず、キットの `Item`(`Variant=Default`・**`Size=xs`**)で組む。左の `ItemContent` に項目名、右の `ItemActions` に値(右寄せ)。Separator は上の基準で出さない。
   - コードでは `<Item size="xs"><ItemContent>項目名</ItemContent><ItemActions>値</ItemActions></Item>`。Figma だけのバリアントを足すと、コードの部品と対応が取れなくなるため。
 - **MUST**: `xs` で詰める。`default` だと行の間が広がり、関連が弱く見えるため。
-- **MUST**: `xs` の左右の余白は 12px なので、行を入れる枠の左右に **4px(`spacing/1`)** を付けて、画面の端から 16px にそろえる。部品の余白は画面で上書きしない。
+- ~~**MUST**: `xs` の左右の余白は 12px なので、行を入れる枠の左右に **4px(`spacing/1`)** を付けて、画面の端から 16px にそろえる。~~ → 2026-11-24 から Item の左右の余白は 0 なので、4px の枠は作らない。画面の端からの 16px は `Main` が持つ([layout.md](../foundations/layout.md) 3-3)。部品の余白は画面で上書きしない。
 - 文字: 項目名は `text-sm/leading-normal/normal`(`base/muted-foreground`)、値は `text-sm/leading-normal/normal`(`base/foreground`)。
 - 適用: E1-1〜E1-4(講師・残席・キャンセル期限、ポイント利用、アクセス)、E5-3・E5-4(ポイント利用)。
+- 対象外: レビューの評価の行(G2 レビュー詳細の総合評価など)。値が星なので別の役割と見て、`Size=default`・行の間に Separator・項目名は `base/foreground` のまま。組み方だけ `ItemContent`(項目名)/ `ItemActions`(星と点数。スロットの中の普通の枠)にそろえる(2026-11-25、ユーザーの判断。[判断](../decisions/2026-11-25-review-rating-rows.md))。
 
 ### 0-4. Card のスタイル
 
@@ -107,7 +108,7 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
   - ボタンの名前で分かること(例: 「3D セキュア認証へ」のボタンの上の「3D セキュア認証ページに移ります」)。
   - その画面に来られる人には当てはまらない条件(例: 定期購入者限定の画面での「定期購入者限定です」)。
   - 画面の説明文に 1 文で入る補足(例: 有効期限 → I3 の上の説明文)。
-  - 結果や確認の画面(`Empty`)の見出しを補う文 → `Empty` の説明にする(例: I15)。
+  - 結果や確認の画面の見出しを補う文 → 見出しの説明文にする(例: I15。2026-11-25 から結果の見出しは `Empty` ではなく大見出し + 説明文。[判断](../decisions/2026-11-25-empty-only-for-empty-state.md))。
   - 案内は `Variant=Default`(info の色)、注意は `Variant=Warning`(warning の色。GYYM で足した種類)、エラーは `Destructive`。色は [color.md](../foundations/color.md) 2 章の「Alert の色」。
   - 文が 2 つあるときは 1 つ目をタイトル、残りを説明にする。1 つだけのときはタイトルを消して説明だけにする。文の頭の絵文字(🔒 ⏰ ✉️)は使わない(Alert のアイコンがあるため)。
 - **MUST**: いくつかの中から 1 つを選ぶもの(ポイント数・支払いカード・定期購入のプランなど)は **Field の選べるカード**(キットの `RadioButton` の `Type=Box`、`Control Placement=End`)を使う。選ぶ文字はラベル、補足は説明に入れる。ラベルと説明に入らないプランは `GYYM/PlanChoice`(0-1 の問い 2)。

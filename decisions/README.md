@@ -10,6 +10,10 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-11-25 | [GYYM/NestedCheckbox の左右の余白を 0 にする(画面の端からの 16 は画面側の一覧の枠)](2026-11-25-nested-checkbox-padding.md) |
+| 2026-11-25 | [中身の少ない結果・案内の画面では、ボタンを文章のすぐ下に置く(A2・A6)](2026-11-25-result-actions-near-text.md) |
+| 2026-11-25 | [レビューの評価の行を Item(ItemContent / ItemActions)で組み、年代・日付を右揃えにする](2026-11-25-review-rating-rows.md) |
+| 2026-11-25 | [Empty は本当の空の状態だけに使い、結果・案内の見出しは大見出し + 説明文にする](2026-11-25-empty-only-for-empty-state.md) |
 | 2026-11-25 | [Drawer の高さを 2 種類に分け、選ぶ Drawer に上限(上から 120px)を付ける](2026-11-25-drawer-height.md) |
 | 2026-11-24 | [予約リクエスト作成(E4)を初期・日時を選択(Drawer)・入力済みの 3 枚にする](2026-11-24-e4-states-and-schedule-drawer.md) |
 | 2026-11-24 | [「仮予約」をやめて「リクエスト」に統一する(実アプリの文言も変更。開発への申し送りあり)](2026-11-24-term-request.md) |
