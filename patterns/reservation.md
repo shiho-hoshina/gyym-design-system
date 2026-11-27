@@ -52,7 +52,7 @@ E1 は 1 画面で状態を出し分ける。確認だけのための別画面(�
 | 否認 | 予約が承認されませんでした | 「別の日時で再リクエスト」/「他の施設を探す」 |
 
 - 部品の組み方(2026-11-17。[判断](../decisions/2026-11-17-reservation-item-rows.md)):
-  - 結果の見出し(E3 の予約完了と、E5 の送信直後・確認中・承認・否認)は、`Empty` を使わず、本文の先頭に大見出し(`text-xl/leading-normal/bold`)と説明文(`text-sm/leading-normal/normal`)を左揃えで置く。アイコンは出さない(2026-11-24、ユーザーの判断。[判断](../decisions/2026-11-24-result-heading-text.md))。ボタンは画面下の帯に置く。下に予約の内容の行が左揃えで続くので、見出しも左揃えにする(2026-11-25、ユーザーの判断: ほかの中身が左揃えならそれに倣う。[判断](../decisions/2026-11-25-result-actions-near-text.md))。2026-11-25 にこの形を全画面に広げた(`Empty` は本当の空の状態だけ。[判断](../decisions/2026-11-25-empty-only-for-empty-state.md))。
+  - 結果の見出し(E3 の予約完了と、E5 の送信直後・確認中・承認・否認)は、`Empty` を使わず、本文の先頭に大見出し(`text-xl/leading-normal/bold`)と説明文(`text-sm/leading-normal/normal`)を左揃えで置く。アイコンは出さない(2026-11-24、ユーザーの判断。[判断](../decisions/2026-11-24-result-heading-text.md))。ボタンは画面下の帯に置く。下に予約の内容の行が左揃えで続くので、見出しも左揃えにする(2026-11-25、ユーザーの判断: ほかの中身が左揃えならそれに倣う。[判断](../decisions/2026-11-25-result-actions-near-text.md))。2026-11-25 にこの形を全画面に広げた(`Empty` は本当の空の状態だけ。[判断](../decisions/2026-11-25-empty-only-for-empty-state.md))。 2026-11-27 から大見出し + 説明文は `GYYM/PageHeading`(Left)。E5-3 は PageHeading・太字の期限の文・説明文の `Stack`(間 8)([判断](../decisions/2026-11-27-heading-styles.md))。
   - 承認(E5-3・E5-4)は E1 と同じ組み方(写真と施設名・プログラム名の横並び + 日時・講師の行 + ポイント利用 + Alert)。日時をまとめた別のカードは作らない。
   - 希望日時の行は Item(`default`)を画面幅いっぱいに並べ、行の間に Separator。E4 の「第 3 希望(任意)」の空の行も同じ Item(右に矢印)。
   - リクエスト中(E5-2)の「施設が確認中です」と、リクエストの注意(E4)は、Alert をやめて見出しの説明文に書く(2026-11-24。[判断](../decisions/2026-11-24-result-heading-text.md))。

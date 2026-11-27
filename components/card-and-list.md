@@ -154,6 +154,11 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 - **MUST**: 行の右端の **× のクリアボタン**(E4 の第 1・第 2 希望)も、矢印と同じく行の高さの中で上下中央に置く(2026-11-17、ユーザーの判断)。Figma では Button を縦の auto layout の枠(`Action Wrap`、高さは `Fill`、中身は上下中央)で包んで `Flex` スロットに入れる。
 - 適用: D5 施設詳細のプログラムの行(`D5 施設詳細_v2`・`D5-2`)。2026-11-16 にユーザーが決めた。
 
+## Field の選択肢のまとまりの名前
+
+- フォームの中の選択肢のまとまりの名前は `Field / Legend` の `Variant=Label`(`Field` のラベルと同じ text-sm)。中身との間は 12px。2026-11-26 [判断](../decisions/2026-11-26-field-legend-label.md)
+- ただし、中にそれぞれ名前の付いた問い・設定がいくつもあるまとまり(G1「評価」、A3「メール配信設定」)は Legend にせず、`GYYM/SectionHeader` の `Section`(間 8)にする。2026-11-27 [判断](../decisions/2026-11-27-heading-styles.md)、[typography.md](../foundations/typography.md) 4-3
+
 ## Field のエラー
 
 - `Field` の `Data Invalid=True` では、ラベルと説明の文字がどちらも `base/destructive`(赤)。説明にエラーの文(例: 「正しい日付を入力してください」)を入れる。ライブラリの `Field` を 2026-11-20 に変更(キットの初期は説明が `base/muted-foreground`)。[B3 の判断](../decisions/2026-11-20-b3-initial-state.md)
