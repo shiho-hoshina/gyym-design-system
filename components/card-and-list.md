@@ -112,16 +112,17 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
   - 案内は `Variant=Default`(info の色)、注意は `Variant=Warning`(warning の色。GYYM で足した種類)、エラーは `Destructive`。色は [color.md](../foundations/color.md) 2 章の「Alert の色」。
   - 文が 2 つあるときは 1 つ目をタイトル、残りを説明にする。1 つだけのときはタイトルを消して説明だけにする。文の頭の絵文字(🔒 ⏰ ✉️)は使わない(Alert のアイコンがあるため)。
 - **MUST**: いくつかの中から 1 つを選ぶもの(ポイント数・支払いカード・定期購入のプランなど)は **Field の選べるカード**(キットの `RadioButton` の `Type=Box`、`Control Placement=End`)を使う。選ぶ文字はラベル、補足は説明に入れる。ラベルと説明に入らないプランは `GYYM/PlanChoice`(0-1 の問い 2)。
+  - 選んだカード(`Active=On`)の枠線は `custom/primary-300 dark:primary-400`(Light は Primary/300、1px)。`GYYM/PlanChoice` の選択中も同じ。2026-11-27 にユーザーがライブラリで変えた(選んだものを目立たせる・`base/primary` は濃すぎるので 1 段薄く。[判断](../decisions/2026-11-27-radio-box-active-border.md))。
 - **MUST**: 選ぶ操作がない Card に、選択中・状態を示す色の枠線を付けない。枠線は Card のふつうの枠線にする。
 
 | 以前の見た目 | 変えた先 | 画面 |
 |---|---|---|
 | 案内(背景 `base/accent` + 枠線 `Primary/100`) | Alert | A1'、J1、J4、M5。I3 ×2・I4 は 2026-11-18 に外した(上の MUST)。I14 は同日に I13 と同じ自動決済の注意(`Warning`)に差し替えた |
 | 注意(背景 `custom/amber\50`) | Alert | E5-3、I1、I1'、I1''。I15 は 2026-11-18 に `Empty` の説明へ、I13・I14 の自動決済は同日に項目の行と説明文へ移した(Alert の役割: 必要なときだけ出す)。E1-1・E1-3・E1-4 のキャンセル期限は、案内なので 2026-11-17 に `Default` へ変えた(ユーザーの判断) |
-| 選択中(枠線 `base/primary`) | Field の選べるカード | I3(ポイント数 4 つ、支払いカード)、I13・I14(支払いカード) |
+| 選択中(枠線 `base/primary`。2026-11-27 から部品の `custom/primary-300 dark:primary-400`) | Field の選べるカード | I3(ポイント数 4 つ、支払いカード)、I13・I14(支払いカード) |
 | 選択中(枠線 `base/primary` 2px) | **Item**(`Default`・`default`、画面幅いっぱい、行の間に Separator。× のクリアボタンは `muted-foreground`。2026-11-17 に `sm` から `default` へ) | E4(第 1・第 2 希望) |
 | 選択中(枠線 `base/primary` 2px) | **Item**(`Default`・`default`、画面幅いっぱい、行の間に Separator。Media に `GYYM/CardBrand`、タイトルに末尾 4 桁、説明に有効期限・名義、タイトルの上に「メイン」の Badge(`Outline`。2026-11-18 に Actions から移した)、Actions に ⋮(Button `Ghost`・`icon-sm`。アイコンの色は部品のまま `base/muted-foreground`)。2026-11-18 にキットの Item に置き換えた) | I8(カード一覧。VISA・MC の 2 行) |
-| 選択中(枠線 `base/primary` 2px) | ~~Card~~ → **`GYYM/PlanChoice`**(2026-11-18 に Card から変更。0-1 の問い 1 で「その場で選び、下のボタンで確定する」に当たるため。キットの RadioButton の `Type=Box` にはプラン名・価格・付与ポイントが入らないので、同じ見た目の GYYM の部品にした。利用中のプランは `Show Current` で「利用中」の Badge をプラン名の上に出す) | I11(購入プラン ×3) |
+| 選択中(枠線 `base/primary` 2px。2026-11-27 から部品の `custom/primary-300 dark:primary-400` 1px) | ~~Card~~ → **`GYYM/PlanChoice`**(2026-11-18 に Card から変更。0-1 の問い 1 で「その場で選び、下のボタンで確定する」に当たるため。キットの RadioButton の `Type=Box` にはプラン名・価格・付与ポイントが入らないので、同じ見た目の GYYM の部品にした。利用中のプランは `Show Current` で「利用中」の Badge をプラン名の上に出す) | I11(購入プラン ×3) |
 | 状態の枠(`Success/500`) | **Item**(`Default`・`default`(2026-11-17 に `sm` から変更、画面幅いっぱい)。写真は Media、文字は ItemContent、⋯ メニューは Actions。行の間に Separator。一覧から詳細へ進むだけで、確定は詳細の画面で行うため) | E7-1(承認済み・要確定と、同じ一覧の予約 7 行すべて) |
 | 状態の枠(`custom/amber\200`) | **Item**(`Default`・`default`、画面幅いっぱい(2026-11-18 に `sm` から変更。0-3 にそろえた)。出どころがタイトル(`text-sm/leading-normal/normal`)、有効期限が説明、ポイント数が Actions(`text-sm/leading-normal/bold`)。I2 の履歴の行と同じ並び。バッジは使わず、期限が近い行だけポイント数の下に赤い文字の「期限間近」(2026-11-18 変更)。行の間に Separator。読むだけの内訳のため) | I1・I1'・I1''(期限間近の 500pt と、同じ内訳の行すべて。I1 の手作りのカード 3 枚も同じ Item にした) |
 

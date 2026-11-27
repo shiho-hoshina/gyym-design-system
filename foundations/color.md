@@ -46,6 +46,8 @@ shadcn の `base/*` と同名。Light / Dark の2モード。値の詳細は `to
 | ヘッダー・ステータスバーの背景(`custom/*`) | ブランド: primary/400 / 白系: card | **black** |
 | ロゴ(`custom/*`) | primary/400 / ブランド背景では白 | **`brand/logo-on-dark`(#00F8C6)** |
 | Alert の背景 / 枠線 / タイトル・アイコン / 説明(`custom/*`。2026-11-16) | 案内(`Default`): info の 50 / 200 / **800** / 700。注意(`Warning`): warning の 50 / 200 / **800** / 700。エラー(`Destructive`): error/50 / error/200 / `base/destructive` / `base/destructive` | 背景はどれも **card**(grey/800)。枠線は各色の **900**(エラーは error/800)、タイトル・アイコンは各色の **300**(エラーは `base/destructive`)、説明は各色の 200 |
+| TabBar の枠線(`custom/grey-100 dark:border`。2026-11-27) | **grey/100**(ほかの枠線 `border` の grey/200 より薄く) | `base/border`(白 10%) |
+| 選んでいる部品の枠線(`custom/primary-300 dark:primary-400`。2026-11-27。RadioButton Box の On・`GYYM/PlanChoice` の On・Toggle Outline の Pressed・Tooltip) | **primary/300**(primary より 1 段薄く) | primary/400 |
 | sidebar 系 | background に近い grey、sidebar-primary は primary/400(文字は白) | grey/800 ほか |
 
 ### Alert の色(2026-11-16)
