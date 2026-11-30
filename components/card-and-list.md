@@ -84,14 +84,16 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 - **MUST**: `xs` で詰める。`default` だと行の間が広がり、関連が弱く見えるため。
 - ~~**MUST**: `xs` の左右の余白は 12px なので、行を入れる枠の左右に **4px(`spacing/1`)** を付けて、画面の端から 16px にそろえる。~~ → 2026-11-24 から Item の左右の余白は 0 なので、4px の枠は作らない。画面の端からの 16px は `Main` が持つ([layout.md](../foundations/layout.md) 3-3)。部品の余白は画面で上書きしない。
 - 文字: 項目名は `text-sm/leading-normal/normal`(`base/muted-foreground`)、値は `text-sm/leading-normal/normal`(`base/foreground`)。
-- 適用: E1-1〜E1-4(講師・残席・キャンセル期限、ポイント利用、アクセス)、E5-3・E5-4(ポイント利用)。
+- 適用: E1-1〜E1-4(講師・残席・キャンセル期限、ポイント利用、アクセス)、E5-3・E5-4(ポイント利用)。I4・I6・I13・I14 は 2026-11-30 に下の「項目名の下に値を置く行」へ変えた。
 - 対象外: レビューの評価の行(G2 レビュー詳細の総合評価など)。値が星なので別の役割と見て、`Size=default`・行の間に Separator・項目名は `base/foreground` のまま。組み方だけ `ItemContent`(項目名)/ `ItemActions`(星と点数。スロットの中の普通の枠)にそろえる(2026-11-25、ユーザーの判断。[判断](../decisions/2026-11-25-review-rating-rows.md))。
 
 #### 項目名の下に値を置く行(縦並び。2026-11-30)
 
 - **MUST**: キットの `Item`(`Variant=Default`・`Size=default`)の `ItemContent` に、項目名と値を縦に並べる(間隔 4)。行の間に Separator を出す(上の基準の例外)。
 - 文字: 項目名は `text-xs/leading-normal/normal`(`base/muted-foreground`)、値は `text-sm/leading-normal/normal`(`base/foreground`)。値が読み物の文章(施設の注意事項など)なら `text-sm/leading-reading/normal`([typography.md](../foundations/typography.md) 4-2・4-6)。
-- 適用: H2(プロフィール表示)、D5-5(基本情報。2026-11-30 に H2 にそろえた。[判断](../decisions/2026-11-30-d5-5-label-value.md))。
+- **左右に並べるか、縦に並べるかの選び方**(2026-11-30、ユーザーの判断。[判断](../decisions/2026-11-30-points-summary-vertical.md)): 値が長くなりうる(文言・日付・内訳の補足が付くなど)なら縦に並べる。左右に並べると値が折り返し、読みにくくなるため。値がいつも短い(数・金額だけ)なら、上の「左右に並べる行」。
+- 合計の行: 値だけ `text-sm/leading-normal/bold` にする。項目名はほかの行と同じ。行の間に Separator があるので、項目名まで太字にしなくても見分けられる(2026-11-30、Claude の判断にユーザーが同意)。
+- 適用: H2(プロフィール表示)、D5-5(基本情報。2026-11-30 に H2 にそろえた。[判断](../decisions/2026-11-30-d5-5-label-value.md))、I4・I6・I13・I14(金額・ポイントのまとめ。2026-11-30 に左右の行から変えた)。
 - 対象外: E4・E5 の第 1〜第 3 希望。押して日時を選ぶ行で役割が違うので、値は `text-sm/leading-normal/bold` のまま(2026-11-30、ユーザーの判断)。
 
 ### 0-4. Card のスタイル
