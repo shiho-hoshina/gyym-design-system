@@ -10,6 +10,7 @@
 
 | 日付 | 判断 |
 |---|---|
+| 2026-11-30 | [D5-5 の項目名と値を H2 の組み方にそろえる(項目名 text-xs muted、値 text-sm foreground)](2026-11-30-d5-5-label-value.md) |
 | 2026-11-30 | [画面内タブの置き方と、タブの下の余白(Item の一覧は見た目 24、それ以外は 16)](2026-11-30-tabs-placement-check.md) |
 | 2026-11-27 | [読み物の行間を文字サイズの 180% にする(leading-reading)](2026-11-27-reading-line-height.md) |
 | 2026-11-27 | [Item・Card の中のタイトルのスタイルを決める](2026-11-27-item-card-title.md) |

@@ -87,6 +87,13 @@ shadcn 公式は、Item と Card の使い分けを定めていない(Item の�
 - 適用: E1-1〜E1-4(講師・残席・キャンセル期限、ポイント利用、アクセス)、E5-3・E5-4(ポイント利用)。
 - 対象外: レビューの評価の行(G2 レビュー詳細の総合評価など)。値が星なので別の役割と見て、`Size=default`・行の間に Separator・項目名は `base/foreground` のまま。組み方だけ `ItemContent`(項目名)/ `ItemActions`(星と点数。スロットの中の普通の枠)にそろえる(2026-11-25、ユーザーの判断。[判断](../decisions/2026-11-25-review-rating-rows.md))。
 
+#### 項目名の下に値を置く行(縦並び。2026-11-30)
+
+- **MUST**: キットの `Item`(`Variant=Default`・`Size=default`)の `ItemContent` に、項目名と値を縦に並べる(間隔 4)。行の間に Separator を出す(上の基準の例外)。
+- 文字: 項目名は `text-xs/leading-normal/normal`(`base/muted-foreground`)、値は `text-sm/leading-normal/normal`(`base/foreground`)。値が読み物の文章(施設の注意事項など)なら `text-sm/leading-reading/normal`([typography.md](../foundations/typography.md) 4-2・4-6)。
+- 適用: H2(プロフィール表示)、D5-5(基本情報。2026-11-30 に H2 にそろえた。[判断](../decisions/2026-11-30-d5-5-label-value.md))。
+- 対象外: E4・E5 の第 1〜第 3 希望。押して日時を選ぶ行で役割が違うので、値は `text-sm/leading-normal/bold` のまま(2026-11-30、ユーザーの判断)。
+
 ### 0-4. Card のスタイル
 
 - **MUST**: Card は shadcn の `Card` だけを使い、スタイルは 1 種類にそろえる。
