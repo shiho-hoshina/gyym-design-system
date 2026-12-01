@@ -103,5 +103,6 @@ A9 ⇄ A10 メールのコード入力(相互に切り替え可能)
 - 中身が見出しと説明文だけなので、ボタンは下の帯ではなく文章のすぐ下(間 24px)に置く(A2・A6-2・A6-3)。A2 の 2 つのボタンは `Stack`(間 12px)。[判断](../decisions/2026-11-25-result-actions-near-text.md)
 - A6-1(確認中)はユーザーが操作しない待つ画面なので、ボタンを置かず、読み込み中のアイコン `loading-03`(24px・`base/muted-foreground`)を文章の上に置く。確認が済むと自動で次の画面に進む(HTML モックと同じ)。
 - B4 はヘッダーのない画面なので、本文の上の余白を 48px(`spacing/12`、A1・B1 と同じ)にする。B4 のボタン(メールアプリを開く・メールを再送・あとで)も文章のすぐ下に置く。
-- A2・A6-1・A6-2・A6-3・B4 は、見出しの上にキットの `Empty / Media`(`Type=Icon`、40px、アイコンは `base/accent-foreground`)を置く。A2 `finger-print`、A6-1 `loading-03`、A6-2 `alert-circle`、A6-3 `checkmark-circle-02`、B4 `mail-01`(2026-11-25、ユーザーの指示)。
+- A2・A6-1・A6-2・A6-3・B4 は、見出しの上にキットの `Empty / Media`(`Type=Icon`、~~40px~~ 56px(2026-12-01 に Figma に合わせて訂正)、アイコンは `base/accent-foreground`)を置く。A2 `finger-print`、A6-1 `loading-03`、A6-2 `alert-circle`、A6-3 `checkmark-circle-02`、B4 `mail-01`(2026-11-25、ユーザーの指示)。
+  - 2026-12-01: `Empty / Media` は **56px(アイコン 32px)**。Figma が正なので、上の「40px」は Figma の値に合わせて読み替える(ユーザーの判断「figma が正」)。A6-1 の `loading-03` も `Empty / Media` の中に入れる(上の「24px・muted-foreground を文章の上に」より Figma を優先)。
 - これらの画面は、見出し・説明文・ボタンだけでほかに左揃えの中身がないので、アイコン・大見出し・説明文を中央揃えにする(`Empty` 部品は使わない)。[判断](../decisions/2026-11-25-result-actions-near-text.md)
