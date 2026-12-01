@@ -12,7 +12,7 @@
    - **鉛筆の編集アイコンはやめ、帯全体を押すと H4(アバター・ニックネーム編集)へ進む**。キットの Button に入れたアイコンは、ルール上、帯の緑の上で緑になって見えなくなるため([icon.md](../foundations/icon.md))。
    - 矢印は塗りの上のアイコンなので、帯の上の文字と同じ `base/primary-foreground`。
    - 以前は白い丸の上に白い文字の「三」が載っていて、文字が見えていなかった。
-3. **H1 のメニュー(プロフィール・お支払い方法・ポイント情報・友達を紹介・設定)**: キットの `Item`(`Default`・`default`、画面幅いっぱい)。アイコンは `Item / Media`(`Icon (Simple)`、`base/muted-foreground`)、右端は `Chevron Wrap` の矢印。行の 1 つ 1 つが別の画面へ進むので、行の間に Separator を出す(最後の行の下には出さない)。
+3. **H1 のメニュー(プロフィール・お支払い方法・ポイント情報・投稿したレビュー・お知らせ・友達を紹介・設定)**(「投稿したレビュー」「お知らせ」は 2026-12-01 にユーザーの指示で戻した。[判断](2026-12-01-mock-renewal-reflection.md)): キットの `Item`(`Default`・`default`、画面幅いっぱい)。アイコンは `Item / Media`(`Icon (Simple)`、`base/muted-foreground`)、右端は `Chevron Wrap` の矢印。行の 1 つ 1 つが別の画面へ進むので、行の間に Separator を出す(最後の行の下には出さない)。
    - アイコンは画面で上書きせず、キットの初期の色を使う。その初期の色が `base/foreground` でルールと違っていたので、同日、ユーザーの指示でライブラリの `Item / Media`(`Icon (Simple)`)・`Item / Actions`(`Icon`)を `base/muted-foreground` に直した([icon.md](../foundations/icon.md) の「キットの部品の初期の色」)。
    - タイトルは `text-sm/leading-normal/bold`(キットの Item のタイトルにスタイルが付いていなかった。14px Medium は E と同じく sm bold)。
    - 「12,000P」は `text-xs/leading-normal/normal`・`base/muted-foreground` で、矢印と同じ `Chevron Wrap` に入れた(以前は `custom/grey-400`)。
