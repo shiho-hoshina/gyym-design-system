@@ -53,6 +53,7 @@
   - アイコン: `Empty Header` スロットに HugeIcons のアイコン(32px)を入れ、線の色は `base/primary`([icon.md](../foundations/icon.md) の例外)。予約中=`calendar-remove-02`(2026-11-10 に Lucide の CalendarX2 から差し替え)。よく行く施設の空の状態は、今の TOP の画面にはない(以前の案では Lucide の History。作るときは HugeIcons から選ぶ)。
   - 文言: `Show Title` をオフにし、`Description Text` に入れる(muted-foreground)。
   - ボタン: 今は使っていない。`Empty Content` スロットは非表示。
+  - TOP の `Empty` は `Empty / Media`(薄い緑の背景)を使わず、アイコンを `Empty Header` に直接置く簡単な形のままにする。TOP はほかに出す要素が多いため(2026-12-01、ユーザーの判断。[判断](../decisions/2026-12-01-top-empty-simple.md))。お気に入り(F1・F2)の `Empty` とはそろえない。
   - 見た目: **枠線なし**、シャドウなし、背景なし(2026-10-30)。余白は上下左右 24px(shadcn の Empty のモバイル幅の余白 `p-6`)。
   - 実装の目安(予測): `<Empty className="p-6">` + `<EmptyHeader><EmptyMedia>アイコン</EmptyMedia><EmptyDescription>…</EmptyDescription></EmptyHeader>`。アイコンの色は `EmptyMedia` に `text-primary` を指定する。
   - Figma の C2_会員登録直後では、予約中・よく行く施設のセクションは非表示で、中に空状態の見本が残っている。
