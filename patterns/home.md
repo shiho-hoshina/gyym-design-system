@@ -83,6 +83,8 @@
 
 - 0 件のときは、件数も「すべて見る」も出さない(`GYYM/SectionHeader` の `Show Count`・`Show Action` をオフ)。1 件以上は両方オン。
 - カードを押すと、予約一覧ではなく**その予約の詳細**(E1 の予約済みの表示)を開く。
+- カードの中は予約一覧(E7)と同じ並び: 状態のバッジ(予約確定なら `Success`「予約確定」)→ 利用日時(`text-sm/leading-normal/bold`。当日・翌日は「今日、」「明日、」を前に付ける)→ プログラム名(`text-sm/leading-normal/bold`)→ 施設名(`text-xs/leading-normal/normal`・`base/muted-foreground`)。間はすべて 2(`spacing/0-5`。Figma に合わせて 2026-12-02 に 4 から変更)。写真は 80×80・角丸 8(`border-radius/rounded-md`)。**使用ポイントは出さない**(2026-12-02、ユーザーの判断。[判断](../decisions/2026-12-02-e7-date-line-and-empty.md))。以前の黄色のバッジに日時を入れる形(「本日 10/14（水）19:00」)はやめた。
+- 文字数の制約(2026-12-02、ユーザーの判断): プログラム名と施設名は **1 行まで**表示し、超える場合は末尾を「…」で省略する(CSS は `white-space: nowrap; overflow: hidden; text-overflow: ellipsis`、Figma は文字の Truncate text・最大 1 行)。
 - 予約カードの「チケットを表示してチェックイン」ボタンは、**チェックインの機能がまだないため非表示**にする。機能が使えるようになったら表示する。残すボタンは「地図・アクセス」「詳細・キャンセル」。(2026-10-30)
 
 ## 5. ヘッダー

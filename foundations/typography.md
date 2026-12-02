@@ -104,8 +104,8 @@
 
 | 段 | 役割 | スタイル | 例 |
 |---|---|---|---|
-| タイトル(大) | 写真付きで画面幅いっぱいのカード・行の主役の名前 | `text-base/leading-normal/bold`・`base/foreground` | `GYYM/ShopCard` の店舗名、`GYYM/TimetableItem` の施設名、E の予約内容と E7 の予約一覧のプログラム名、G のレビュー対象、F1・L1・L2 の行、`GYYM/PlanChoice` のプラン名 |
-| タイトル | それ以外の、補足が続くカード・行の主役の名前(幅の狭いカード、写真のない行、カードの中の行) | `text-sm/leading-normal/bold`・`base/foreground` | `GYYM/FacilityCard`(幅 256)、`GYYM/PlanItem`(ShopCard の中)、D5 のプログラムの行、I1 のプラン、J の端末名、L3 の行(頭文字のアバターは写真に数えない) |
+| タイトル(大) | 写真付きで画面幅いっぱいのカード・行の主役の名前 | `text-base/leading-normal/bold`・`base/foreground` | `GYYM/ShopCard` の店舗名、`GYYM/TimetableItem` の施設名、E の予約内容のプログラム名、G のレビュー対象、F1・L1・L2 の行、`GYYM/PlanChoice` のプラン名 |
+| タイトル | それ以外の、補足が続くカード・行の主役の名前(幅の狭いカード、写真のない行、カードの中の行) | `text-sm/leading-normal/bold`・`base/foreground` | E7 の予約一覧と C2 の予約カードのプログラム名(2026-12-02 から。日時も同じスタイルで、太字が 2 つ並ぶ例外)、`GYYM/FacilityCard`(幅 256)、`GYYM/PlanItem`(ShopCard の中)、D5 のプログラムの行、I1 のプラン、J の端末名、L3 の行(頭文字のアバターは写真に数えない) |
 | メニューの行 | 1 行だけで、押すと次へ進む行 | `text-sm/leading-normal/normal`・`base/foreground` | N1 の設定、I1「追加購入」 |
 | 補足 | タイトルの下(または上)の情報。施設名・講師・駅・日時・ポイントなど | `text-xs/leading-normal/normal`・`base/muted-foreground` | E の予約内容の施設名、FacilityCard の駅・ポイント |
 | 数字の強調 | カードの中で一番見せたい数字(時刻・価格) | `text-lg/leading-normal/bold` | D5-3・D6・D6-6 のスケジュールの時刻・価格 |

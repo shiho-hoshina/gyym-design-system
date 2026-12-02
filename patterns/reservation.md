@@ -68,6 +68,18 @@ E1 は 1 画面で状態を出し分ける。確認だけのための別画面(�
   - 見送りになったリクエストは、⋯ メニューから「リストから非表示」にできる。
 - 「過去」: 「すべて / 利用済 / キャンセル」のチップで絞り込む。
 - すべてのカードに施設のサムネイル(正方形)を付ける。
+- 1 件の中の並び(2026-12-02、ユーザーの判断。[判断](../decisions/2026-12-02-e7-date-line-and-empty.md)。Figma は E7-1・E7-2・C2 に反映):
+  1. 状態のバッジ([badge-and-chip.md](../components/badge-and-chip.md))。要確定は、期限が当日なら「hh:mm まで確定してください」、翌日以降なら「MM/DD hh:mm まで確定してください」(`Destructive`)、リクエスト中は「施設の確認中」(`Info`)。
+  2. 利用日時: `text-sm/leading-normal/bold`(14px)・`base/foreground`。「MM/DD (曜) hh:mm」(2026-12-02 にユーザーが 16px から 14px に変更)。
+     - 予約確定で当日・翌日のものは、日付の前に「今日、」「明日、」を付ける(「過去」タブの前日の利用済は「昨日、」)(`text-sm/leading-normal/bold`(14px)・`base/foreground`。例「今日、5/28 (木) 20:00」)。
+     - 2 日後以降は「あと N 日」などの言葉を出さず、日時だけにする(2026-12-02、ユーザーの判断)。
+     - リクエスト中は最短の希望日時(右に「ほか N 件の希望」)、見送りは第 1 希望の日(右に「第1希望」。日時の色は `base/muted-foreground`)。右の文字は `text-xs/leading-normal/normal`・`base/muted-foreground`。
+  3. プログラム名(`text-sm/leading-normal/bold`)と施設 / 講師(`text-xs`・`base/muted-foreground`)。間 0。
+  4. ポイント・キャンセル期限など。「過去」タブはその下にレビューのボタン。
+  - 並びの間は 4(`spacing/1`)。
+  - 「過去」タブ(E7-2)も同じ並び。「N 日前」は出さない。キャンセル済の日時は `base/muted-foreground`。
+  - TOP(C2)の予約カードも同じ並び(バッジ → 日時 → プログラム名・施設)。ただし**使用ポイントは出さない**([home.md](home.md) 4 章)。
+- 予約が 0 件のときは、絞り込みと一覧を出さず、キットの `Empty` を上に寄せて置く(E7-3「これから」・E7-4「過去」。F1-2 と同じ形)。([判断](../decisions/2026-12-02-e7-date-line-and-empty.md))。
 
 ## 6. キャンセルの確認
 
