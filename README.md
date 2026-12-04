@@ -4,7 +4,8 @@ GYYM専用のデザインシステム(Web版・ネイティブアプリ共通)�
 
 ## 正(Source of Truth)
 
-- Figma: [for GYYM_shadcn/ui kit for Figma - Vega - May 2026](https://www.figma.com/design/6FYnmFDnypXZKUhiATwNB3/for-GYYM_shadcn-ui-kit-for-Figma---Vega---May-2026?node-id=580-9181&t=ifstzoOdQxMcSbKJ-1)
+- Figma(アプリの画面用・現行): [for GYYM_shadcn/ui kit for Figma - Luma - May 2026](https://www.figma.com/design/ZTiuVUbqN6gMReSmKhSPjw)。2026-10-16 以降の変更はこちら([判断](decisions/2026-10-18-luma-color-and-component-updates.md))
+- Figma(旧): [for GYYM_shadcn/ui kit for Figma - Vega - May 2026](https://www.figma.com/design/6FYnmFDnypXZKUhiATwNB3/for-GYYM_shadcn-ui-kit-for-Figma---Vega---May-2026?node-id=580-9181&t=ifstzoOdQxMcSbKJ-1)。旧画面(C1・C2 の参照画面、旧 D4 / D4''。D4 系は 2026-11-04 にドロワーにまとめた)が使用
 - 値の正は Figma。このフォルダのファイルは Figma の内容をルール・実装向けに文章化/データ化したもの。
 - 値の流れ: **Figma → `tokens/tokens.json` → 各実装**(gyym-mockup の tokens.json / style.css、Web、Flutter)。
   実装側で先に値を変えない。
